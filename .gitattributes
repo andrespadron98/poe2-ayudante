@@ -1,0 +1,3 @@
+* text=auto
+# Los .cmd fallan sin saltos de línea de Windows, también en el ZIP que arma GitHub.
+*.cmd text eol=crlf

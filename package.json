@@ -1,0 +1,30 @@
+{
+  "name": "poe2-ayudante",
+  "version": "0.2.0",
+  "description": "Ayudante local de Path of Exile 2: al copiar un objeto con Ctrl+C te dice si es mejora para tu personaje, y le da el contexto de tu partida a Claude por MCP.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test test/",
+    "smoke": "node scripts/smoke.ts",
+    "arbol": "node scripts/arbol.ts",
+    "instalar": "node scripts/instalar.ts",
+    "vigilar": "node scripts/watch.ts",
+    "glosario": "node scripts/glosario.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "typescript": "*"
+  }
+}

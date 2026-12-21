@@ -1,0 +1,5 @@
+node_modules/
+data/
+# Lleva la ruta de tu PC: lo crea instalar.cmd
+.mcp.json
+*.log
