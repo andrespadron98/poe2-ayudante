@@ -215,7 +215,7 @@ test("la lista junta lo repetido, separa lo dudoso y dice dónde está", () => {
     "- Cristal rosado: 1 (fila 2 col 2) [se parece mucho a Cristal café]",
     "- Gema sin tallar, nivel 2: 2 (fila 3 col 1, fila 3 col 3)",
     "- Gema sin tallar, nivel 6: 1 (fila 3 col 2)",
-    "- Aro: 1 (fila 4 col 1) [en rojo: tu personaje todavía no lo puede usar]",
+    "- Aro: 1 (fila 4 col 1) [en rojo: sin identificar, o tu personaje todavía no lo puede usar]",
     "Equipo:\n- Casco inventado: 1 (fila 5 col 1)",
     "Sin reconocer: fila 9 col 9",
   ]) {

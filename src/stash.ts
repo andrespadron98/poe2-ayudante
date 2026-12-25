@@ -18,7 +18,7 @@ export interface Found {
   cantidad?: number;
   /** Nivel de una gema sin tallar. */
   nivel?: number;
-  /** Casilla en rojo: tu personaje todavía no lo puede usar. */
+  /** Casilla en rojo: sin identificar, o tu personaje todavía no lo puede usar. */
   enRojo?: boolean;
   /** Algo lo tapa en parte (un aviso, un cartel): se reconoció por lo que se ve. */
   tapado?: boolean;
@@ -303,7 +303,7 @@ interface Cell {
   bg: Rgb;
 }
 
-/** Las casillas con algo encima, y el color de su fondo (azul, rojo si no lo puedes usar, verde bajo el mouse). */
+/** Las casillas con algo encima, y el color de su fondo (azul, rojo si no lo puedes usar o falta identificarlo, verde bajo el mouse). */
 function occupied(board: Board): Cell[] {
   const S = ICON_SIZE;
   const cells: Cell[] = [];

@@ -44,10 +44,11 @@ function line(items: Found[], level?: number): string {
   const count = total ? `${total}${unread ? ` y ${unread === 1 ? "una pila" : `${unread} pilas`} con un número que no pude leer` : ""}` : "no pude leer cuántos";
   const stacked = items.length > 1 && items.some((o) => o.cantidad !== 1);
   const where = few(items.map((o) => place(o) + (stacked ? `: ${o.cantidad ?? "?"}` : "")), 4);
+  const red = items.filter((o) => o.enRojo).length;
   const notes = [
     ...(dudas ? [`se parece mucho a ${dudas.map((d) => nameOf(d, level)).join(" y a ")}`] : []),
     ...(items.some((o) => o.tapado) ? ["algo lo tapa en parte: el número puede estar cortado"] : []),
-    ...(items.every((o) => o.enRojo) ? ["en rojo: tu personaje todavía no lo puede usar"] : []),
+    ...(red ? [`${red < items.length ? `${red} ` : ""}en rojo: sin identificar, o tu personaje todavía no lo puede usar`] : []),
     ...(icono.clase.startsWith("Uncut") && nivel === undefined ? ["no pude leer el nivel"] : []),
   ];
   return (
