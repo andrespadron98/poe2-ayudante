@@ -39,4 +39,5 @@ export const toolPaths = {
   buildFile: config.buildFile,
   buildDirs: config.buildDirs,
   treeFile,
+  iconsDir: config.dataDir,
 };

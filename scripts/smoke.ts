@@ -24,6 +24,7 @@ for (const [name, args] of [
   ["estado_actual", { eventos: 8 }],
   ["ultimo_item_copiado", {}],
   ["mi_equipo", {}],
+  ["leer_captura", {}],
 ] as const) {
   const res = await client.callTool({ name, arguments: args });
   const content = res.content as { type: string; text: string }[];

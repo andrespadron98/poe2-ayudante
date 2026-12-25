@@ -23,6 +23,7 @@ El instalador encuentra el juego y tu personaje, y te guía en lo demás:
 - **Tu equipo:** haces Ctrl+C sobre cada pieza que llevas puesta y se guarda sola en su espacio.
 - **Con qué pegas:** lo deduce de tu arma. Si es de hechizos, te pregunta si son de rayo, hielo, fuego, caos o físicos.
 - **Tu panel (tecla C):** escribes tus resistencias, atributos y espíritu. Puedes saltarlo, pero los veredictos son mejores con esos datos.
+- **Los dibujos de los objetos (opcional):** solo hacen falta para que Claude lea tus capturas. Son unos 25 MB.
 
 ## Jugar
 
@@ -75,6 +76,13 @@ Si tienes [Claude Code](https://claude.com/claude-code), abre esta carpeta y apr
 - «¿Cómo quedan mis resistencias con este anillo?»
 - «Compara mis pasivas con la build» o «mi build es de ataques con lanza»
 
+**También puedes pegarle una captura de tu alijo** y preguntarle «¿qué tengo aquí y qué me sirve?». El programa reconoce cada objeto por su dibujo y le da a Claude la lista con el nombre en español, cuántos hay, en qué casilla están y qué hace cada orbe o runa. Así no tiene que adivinar mirando la imagen.
+
+- Sirven el alijo, la bolsa y las tiendas. Muestra la ventana completa y saca el mouse, porque lo que quede tapado no se lee. Las pestañas especiales, sin cuadrícula, tampoco.
+- Recuerda la última captura de cada pestaña: dile cuál es («esta es la pestaña 2»).
+- Del equipo reconoce la base, no los modificadores: para esos, Ctrl+C.
+- Si no bajaste los dibujos al instalar: `npm run iconos`.
+
 <details>
 <summary>Herramientas que ve Claude</summary>
 
@@ -89,6 +97,7 @@ Si tienes [Claude Code](https://claude.com/claude-code), abre esta carpeta y apr
 | `configurar_perfil` | Hechizos o ataques, y el tipo de daño |
 | `comparar_resistencias` | Cómo quedarías con un objeto copiado |
 | `comparar_pasivas` / `gemas_build` | Tu personaje contra el archivo `.build` |
+| `leer_captura` | Los objetos de una captura del alijo, la bolsa o una tienda. Sin captura, lo último que se leyó |
 | `estado_actual` | Personaje, zona, muertes y eventos recientes |
 
 </details>
@@ -108,13 +117,14 @@ La vida y el escudo calculados coincidieron con el panel real de una Hechicera e
 
 ## Privacidad
 
-Todo lo tuyo queda en tu PC, en la carpeta `data/`, que no se sube a git. El programa lee tres cosas:
+Todo lo tuyo queda en tu PC, en la carpeta `data/`, que no se sube a git. El programa lee solo esto:
 
 - **El portapapeles:** solo toma texto que parece un objeto del juego; lo demás que copies se ignora.
 - **`Client.txt`,** el log que el juego escribe en tu PC: nivel, zona, muertes, pasivas y quién está en tu grupo. El chat se ignora.
 - **El archivo `.build`** que tú descargas.
+- **Las capturas que le pegues a Claude**, si le pides leerlas. No mira tu pantalla por su cuenta.
 
-Al instalar se bajan las librerías del programa y el árbol de pasivas; después no se conecta a internet. Si usas Claude, lo que consultes con él sí va a Claude, como en cualquier conversación.
+Al instalar se bajan las librerías del programa, el árbol de pasivas y, si quieres, los dibujos de los objetos; después no se conecta a internet. Si usas Claude, lo que consultes con él sí va a Claude, como en cualquier conversación.
 
 ## Ajustes avanzados
 
@@ -141,17 +151,19 @@ npm test           # pruebas
 npm run check      # tipos
 npm run smoke      # levanta el servidor MCP y llama a las herramientas
 npm run arbol      # baja de nuevo el árbol de pasivas (después de un parche)
+npm run iconos     # baja de nuevo los dibujos y nombres de los objetos (después de un parche)
 npm run glosario   # regenera los nombres en español
 ```
 
-`node scripts/cli.ts` tiene las mismas funciones desde la terminal. Lo central está en [`src/stats.ts`](src/stats.ts) (leer modificadores), [`src/power.ts`](src/power.ts) (aguante y daño) y [`src/verdict.ts`](src/verdict.ts) (la decisión).
+`node scripts/cli.ts` tiene las mismas funciones desde la terminal. Lo central está en [`src/stats.ts`](src/stats.ts) (leer modificadores), [`src/power.ts`](src/power.ts) (aguante y daño) y [`src/verdict.ts`](src/verdict.ts) (la decisión). Las capturas se leen en [`src/stash.ts`](src/stash.ts), con comparación de imágenes común y corriente, sin IA.
 
-**Límites conocidos:** el log mezcla las pasivas de todos tus personajes y no dice si una se tomó con punto normal o de set de armas; el `.build` no guarda qué atributo se eligió en los nodos «Atributo»; las joyas que ya tienes en el árbol no se cuentan.
+**Límites conocidos:** el log mezcla las pasivas de todos tus personajes y no dice si una se tomó con punto normal o de set de armas; el `.build` no guarda qué atributo se eligió en los nodos «Atributo»; las joyas que ya tienes en el árbol no se cuentan; un orbe normal, uno superior y uno perfecto tienen el mismo dibujo, así que en una captura se nombran los que ya pueden salirte por tu nivel.
 
 ## Créditos
 
 - Nombres en español ([`recursos/GLOSARIO.md`](recursos/GLOSARIO.md)): de [poe2db.tw](https://poe2db.tw/sp/).
 - Árbol de pasivas: se baja al instalar desde [HivemindOverlord/poe2-mcp](https://github.com/HivemindOverlord/poe2-mcp). No se incluye aquí.
+- Dibujos y nombres de los objetos: se bajan, si quieres, desde [RePoE](https://repoe-fork.github.io/poe2/). No se incluyen aquí.
 - Precisión de los monstruos por nivel: [ExileDB](https://exiledb.com/tools/defence).
 
 El código tiene licencia [MIT](LICENSE). Este proyecto no está afiliado a Grinding Gear Games ni respaldado por ellos; Path of Exile 2 y los nombres de sus objetos, pasivas y habilidades son de Grinding Gear Games.

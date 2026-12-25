@@ -16,10 +16,15 @@ import { charmVerdict, flaskVerdict, isCharm, isFlaskSlot, otherNote, uncutGemNo
 import { bilingual, loadGlossary } from "./glossary.ts";
 import { readClipboardItemOnce } from "./clipboard.ts";
 import fs from "node:fs";
+import path from "node:path";
+import { loadIcons } from "./icons.ts";
+import { readImages } from "./image.ts";
 import { itemLabel, parseItem, slotName, SLOTS, type ParsedItem, type Slot } from "./item.ts";
 import { powerOf, type Character } from "./power.ts";
 import { addRes, formatRes, itemResistances, RES_CAP, RES_KEYS, zeroRes, type Resistances } from "./resistances.ts";
 import { describeProfile, styleOf, type Settings } from "./settings.ts";
+import { readStash } from "./stash.ts";
+import { describeGrid, gridKind, isGear } from "./stashText.ts";
 import { addBonuses, itemStats, statsFromLines, type Bonuses } from "./stats.ts";
 import type { CharacterStats, CopiedItem, Store } from "./store.ts";
 import { jewelNote, verdictFor, type VerdictResult } from "./verdict.ts";
@@ -34,6 +39,8 @@ export interface ToolPaths {
   buildDirs: string[];
   /** Árbol de pasivas reducido (data/arbol.json), para nombres y estadísticas. */
   treeFile: string;
+  /** Carpeta de la biblioteca de dibujos (iconos.json e iconos.bin). */
+  iconsDir: string;
 }
 
 const SET_LABEL = ["puntos normales", "Set de armas I (nodos rojos)", "Set de armas II (nodos verdes)"] as const;
@@ -605,6 +612,38 @@ export class Tools {
     if (next.espiritu) out.push(`- Espíritu: ${next.espiritu.max}${next.espiritu.usado !== undefined ? `, usas ${next.espiritu.usado}` : ""}`);
     out.push("Los uso para los veredictos y las comparaciones. Cuando cambies equipo, se ajustan solos al guardarlo.");
     return out.join("\n");
+  }
+
+  /** Reconoce los objetos de una captura del alijo, la bolsa o una tienda. Sin `archivo`, lo último que se leyó. */
+  async leerCaptura(archivo?: string, pestana?: string): Promise<string> {
+    const level = this.clientLog.state.level;
+    if (!archivo) {
+      const saved = Object.entries(this.store.readStashes());
+      if (!saved.length) return "Todavía no he leído ninguna captura. Pega una donde se vea el alijo o la bolsa, sin nada encima.";
+      return saved.map(([name, g]) => describeGrid(g, `${name}, según la captura del ${localTime(g.fecha)}`, level)).join("\n\n");
+    }
+    const file = path.resolve(archivo.trim().replace(/^["']|["']$/g, ""));
+    if (!fs.existsSync(file)) return `No encuentro la imagen ${file}.`;
+    const lib = this.paths && loadIcons(this.paths.iconsDir);
+    if (!lib) return "Me falta la biblioteca de dibujos del juego. Se baja una sola vez y toma cerca de un minuto: npm run iconos";
+    const [img] = await readImages([file]);
+    if (!img) {
+      const codec = /\.webp$/i.test(file) ? " Si las WebP no se te abren en Windows, instala «Extensiones de imagen WebP» desde Microsoft Store." : "";
+      return `No pude abrir esa imagen. Sirven PNG, JPG y WebP.${codec}`;
+    }
+    const grids = readStash(img, lib);
+    if (!grids.length) return "No veo casillas en esta captura. Tiene que mostrar el alijo, la bolsa o una tienda, a tamaño normal y sin nada encima.";
+
+    const out = grids.map((g) => {
+      const kind = gridKind(g);
+      const name = kind === "alijo" ? (pestana ? `Pestaña ${pestana} del alijo` : "Alijo") : kind === "bolsa" ? "Bolsa" : undefined;
+      if (name) this.store.saveStash(name, g, fs.statSync(file).mtime);
+      return describeGrid(g, name, level);
+    });
+    if (grids.some((g) => g.objetos.some((o) => isGear(o.icono)))) {
+      out.push("Del equipo solo reconozco la base por su dibujo, no sus modificadores: para eso, Ctrl+C sobre la pieza.");
+    }
+    return out.join("\n\n");
   }
 
   quitarEquipado(espacio: Slot): string {

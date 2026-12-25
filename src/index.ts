@@ -24,7 +24,7 @@ const watcher = new ItemWatcher({ store, tools, pollMs: config.clipboardPollMs, 
 void watcher.start();
 
 const server = new McpServer(
-  { name: "poe2", version: "0.2.0" },
+  { name: "poe2", version: "0.3.0" },
   {
     instructions:
       "Datos en vivo de la partida de Path of Exile 2 del usuario, leídos de su PC (solo lectura). " +
@@ -34,7 +34,9 @@ const server = new McpServer(
       "para una sola pieza nueva, Ctrl+C sobre ella y guardar_equipado. Los veredictos dependen de si pega con hechizos o con ataques: " +
       "se deduce del arma guardada y se cambia con configurar_perfil. " +
       "Para saber cómo quedarían sus resistencias con un objeto usa comparar_resistencias; para su árbol de pasivas frente a la build de referencia, comparar_pasivas; " +
-      "para las gemas y soportes de la build, gemas_build.",
+      "para las gemas y soportes de la build, gemas_build. " +
+      "Si pega una captura donde se vean casillas con objetos (alijo, bolsa, tienda), pásale la ruta de la imagen a leer_captura antes de responder: " +
+      "reconoce cada objeto por su dibujo, con su nombre en español y cuántos hay. Para saber qué tiene guardado sin una captura nueva, leer_captura sin archivo.",
   },
 );
 
@@ -198,6 +200,23 @@ server.registerTool(
     annotations: { readOnlyHint: true },
   },
   async ({ numero }) => text(tools.veredicto(numero)),
+);
+
+server.registerTool(
+  "leer_captura",
+  {
+    title: "Leer una captura del alijo",
+    description:
+      "Reconoce los objetos de una captura de pantalla del alijo, la bolsa o una tienda, por su dibujo: nombre en español, cuántos hay, nivel de las gemas sin tallar, " +
+      "en qué casilla están y qué hace cada orbe o runa. Úsala siempre que el usuario pegue una captura con casillas, en vez de adivinar mirando la imagen. " +
+      "La pestaña del alijo y la bolsa quedan guardadas: sin `archivo` devuelve lo último que se leyó. " +
+      "Del equipo dice solo la base; los modificadores se leen con Ctrl+C (ultimo_item_copiado).",
+    inputSchema: {
+      archivo: z.string().optional().describe("Ruta completa de la imagen (PNG, JPG o WebP)."),
+      pestana: z.string().optional().describe("Número o nombre de la pestaña del alijo que se ve, para guardar cada una por separado."),
+    },
+  },
+  async ({ archivo, pestana }) => text(await tools.leerCaptura(archivo, pestana)),
 );
 
 server.registerTool(

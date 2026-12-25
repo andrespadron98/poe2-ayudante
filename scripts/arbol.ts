@@ -16,7 +16,7 @@ if (local) {
   text = fs.readFileSync(local, "utf8");
 } else {
   console.log(`Descargando ${SOURCE} ...`);
-  const res = await fetch(SOURCE, { headers: { "User-Agent": "poe2-mcp-local" } });
+  const res = await fetch(SOURCE, { headers: { "User-Agent": "Mozilla/5.0 (compatible)" } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   text = await res.text();
 }

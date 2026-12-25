@@ -11,6 +11,7 @@ import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { ClientLog } from "../src/clientLog.ts";
 import { config, root, toolPaths, treeFile } from "../src/config.ts";
+import { loadIcons } from "../src/icons.ts";
 import { askElement, askGear, asker, askPanel } from "../src/console.ts";
 import { findNewestBuild } from "../src/build.ts";
 import { clientLogFrom, findClientLog, styleOf } from "../src/settings.ts";
@@ -64,13 +65,14 @@ const tools = new Tools(store, clientLog, undefined, { ...toolPaths, clientLog: 
 // 2. Lo que necesita Claude Code (opcional)
 step(2, "Conexión con Claude (opcional)");
 writeMcpConfig();
+if (!loadIcons(toolPaths.iconsDir) && (await yes("¿Bajo los dibujos de los objetos? Con ellos Claude reconoce lo que tienes en una captura del alijo. Son unos 25 MB y toma cerca de un minuto."))) {
+  download("iconos");
+}
 
 // 3. Árbol de pasivas
 step(3, "Árbol de pasivas");
 if (fs.existsSync(treeFile)) console.log("Ya lo tienes.");
-else if (spawnSync(process.execPath, [path.join(root, "scripts", "arbol.ts")], { stdio: "inherit" }).status !== 0) {
-  console.log("No se pudo bajar: el resto funciona igual. Inténtalo después con: npm run arbol");
-}
+else download("arbol");
 
 // 4. Tu personaje
 step(4, "Tu personaje");
@@ -100,6 +102,13 @@ console.log("\nListo. Para jugar: doble clic en vigilar.cmd y déjalo abierto. E
 clientLog.stop();
 rl.close();
 process.exit(0);
+
+/** Corre uno de los programas que bajan datos (scripts/). */
+function download(name: "arbol" | "iconos"): void {
+  if (spawnSync(process.execPath, [path.join(root, "scripts", `${name}.ts`)], { stdio: "inherit" }).status !== 0) {
+    console.log(`No se pudo bajar: el resto funciona igual. Inténtalo después con: npm run ${name}`);
+  }
+}
 
 /** .mcp.json con la ruta de este PC. Si ya tiene otros servidores, los deja como están. */
 function writeMcpConfig(): void {

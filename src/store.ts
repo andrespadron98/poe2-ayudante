@@ -4,6 +4,7 @@ import { parseItem, type ParsedItem, type Slot } from "./item.ts";
 import type { Resistances } from "./resistances.ts";
 import { readJson, writeJson } from "./files.ts";
 import { readSettings, settingsFile, type Settings } from "./settings.ts";
+import type { GridReading } from "./stash.ts";
 
 export interface CopiedItem {
   copiedAt: string;
@@ -27,6 +28,12 @@ export interface EquippedItem {
   item: ParsedItem;
 }
 
+/** Lo último que se leyó de una pestaña del alijo o de la bolsa, en una captura. */
+export interface SavedStash extends GridReading {
+  /** Cuándo se hizo la captura. */
+  fecha: string;
+}
+
 /** Modo guardar: mientras dura, cada pieza copiada queda como puesta. */
 interface Capture {
   desde: string;
@@ -42,6 +49,7 @@ export class Store {
   private readonly gearFile: string;
   private readonly historySize: number;
   private readonly statsFile: string;
+  private readonly stashFile: string;
   history: CopiedItem[] = [];
   gear: Partial<Record<Slot, EquippedItem>> = {};
 
@@ -53,6 +61,7 @@ export class Store {
     this.gearFile = path.join(dataDir, "equipo.json");
     this.historySize = historySize;
     this.statsFile = path.join(dataDir, "personaje.json");
+    this.stashFile = path.join(dataDir, "alijo.json");
     this.history = readJson<CopiedItem[]>(this.historyFile, []);
     this.gear = readJson<Partial<Record<Slot, EquippedItem>>>(this.gearFile, {});
   }
@@ -90,6 +99,15 @@ export class Store {
     const next: CharacterStats = { ...this.readStats(), ...stripUndefined(update), savedAt: new Date().toISOString() };
     writeJson(this.statsFile, next);
     return next;
+  }
+
+  /** Lo leído en capturas, por nombre: "Pestaña 1 del alijo", "Bolsa"... */
+  readStashes(): Record<string, SavedStash> {
+    return readJson<Record<string, SavedStash>>(this.stashFile, {});
+  }
+
+  saveStash(name: string, reading: GridReading, date: Date): void {
+    writeJson(this.stashFile, { ...this.readStashes(), [name]: { fecha: date.toISOString(), ...reading } });
   }
 
   readSettings(): Settings {

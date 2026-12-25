@@ -12,6 +12,7 @@
  *   node scripts/cli.ts panel <fuego,hielo,rayo,caos|-> [fue,des,int|-] [espíritu total,usado]
  *   node scripts/cli.ts perfil [auto|hechizos|ataques] [rayo|hielo|fuego|caos|fisico]
  *   node scripts/cli.ts modo-guardar <si|no>
+ *   node scripts/cli.ts captura [imagen] [pestaña]   (sin imagen: lo último que se leyó)
  */
 import { config, toolPaths } from "../src/config.ts";
 import { ClientLog } from "../src/clientLog.ts";
@@ -89,6 +90,11 @@ switch (cmd) {
   case "modo-guardar":
     console.log(tools.modoGuardar(oneOf(a, ["si", "no"]) !== "no"));
     break;
+  case "captura":
+    clientLog.start(config.bootstrapBytes, 60_000);
+    console.log(await tools.leerCaptura(a, b));
+    clientLog.stop();
+    break;
   default:
-    console.log("Comandos: items, estado, equipo, guardar, quitar, resist, pasivas, gemas, veredicto, panel, perfil, modo-guardar");
+    console.log("Comandos: items, estado, equipo, guardar, quitar, resist, pasivas, gemas, veredicto, panel, perfil, modo-guardar, captura");
 }
