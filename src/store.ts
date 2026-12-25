@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseItem, type ParsedItem, type Slot } from "./item.ts";
 import type { Resistances } from "./resistances.ts";
+import { readJson, writeJson } from "./files.ts";
 import { readSettings, settingsFile, type Settings } from "./settings.ts";
 
 export interface CopiedItem {
@@ -132,34 +133,4 @@ export class Store {
 
 function stripUndefined<T extends object>(o: T): Partial<T> {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
-}
-
-function readJson<T>(file: string, fallback: T): T {
-  try {
-    return JSON.parse(fs.readFileSync(file, "utf8")) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-/**
- * Escribe a un archivo temporal y lo renombra, para no dejar nunca un JSON a medias. El vigilante y
- * el servidor MCP pueden escribir a la vez: cada proceso usa su propio temporal, y si Windows tiene
- * el archivo ocupado un instante se reintenta en vez de botar el proceso.
- */
-function writeJson(file: string, value: unknown): void {
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(value, null, 2), "utf8");
-  for (let attempt = 1; ; attempt++) {
-    try {
-      fs.renameSync(tmp, file);
-      return;
-    } catch (e) {
-      if (attempt >= 10) {
-        fs.rmSync(tmp, { force: true });
-        throw e;
-      }
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20 * attempt);
-    }
-  }
 }

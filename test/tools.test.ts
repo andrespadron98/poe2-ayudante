@@ -306,6 +306,17 @@ test("el vigilante guarda en modo guardar, da veredictos fuera de él y releva a
   spare.stop();
 });
 
+test("si otro proceso tiene ocupado un archivo guardado, espera en vez de darlo por vacío", { skip: process.platform !== "win32" }, async () => {
+  const dir = tmp();
+  new Store(dir, 10).addCopied(ring("Bucle de prueba", "x"));
+  const lock = `$f = [IO.File]::Open($env:ARCHIVO, 'Open', 'Read', 'None'); 'listo'; Start-Sleep -Milliseconds 300; $f.Close()`;
+  const p = spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", lock], { env: { ...process.env, ARCHIVO: path.join(dir, "historial.json") }, stdio: ["ignore", "pipe", "inherit"] });
+  await new Promise((resolve) => p.stdout.once("data", resolve));
+  assert.throws(() => fs.readFileSync(path.join(dir, "historial.json")), /EBUSY|EPERM|EACCES/);
+  assert.equal(new Store(dir, 10).history.length, 1);
+  await new Promise((resolve) => p.once("close", resolve));
+});
+
 test("dos procesos guardando a la vez no se botan ni dejan el archivo a medias", async () => {
   const dir = tmp();
   const storeUrl = pathToFileURL(path.resolve("src/store.ts")).href;

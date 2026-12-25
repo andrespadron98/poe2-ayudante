@@ -5,6 +5,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { readJson } from "./files.ts";
 import type { Style } from "./power.ts";
 import type { DamageType } from "./stats.ts";
 import type { Gear } from "./verdict.ts";
@@ -23,13 +24,7 @@ export interface Settings {
 
 export const settingsFile = (dataDir: string) => path.join(dataDir, "ajustes.json");
 
-export function readSettings(dataDir: string): Settings {
-  try {
-    return JSON.parse(fs.readFileSync(settingsFile(dataDir), "utf8")) as Settings;
-  } catch {
-    return {};
-  }
-}
+export const readSettings = (dataDir: string): Settings => readJson<Settings>(settingsFile(dataDir), {});
 
 /** Con qué pega tu personaje. undefined = está en automático y todavía no guardas tu arma. */
 export function styleOf(settings: Settings, gear: Gear): Style | undefined {
