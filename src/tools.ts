@@ -12,7 +12,7 @@ import {
   type TreeNode,
 } from "./build.ts";
 import type { ClientLog } from "./clientLog.ts";
-import { flaskVerdict, isFlaskSlot, uncutGemNote } from "./consumables.ts";
+import { charmVerdict, flaskVerdict, isCharm, isFlaskSlot, otherNote, uncutGemNote } from "./consumables.ts";
 import { bilingual, loadGlossary } from "./glossary.ts";
 import { readClipboardItemOnce } from "./clipboard.ts";
 import fs from "node:fs";
@@ -22,7 +22,7 @@ import { addRes, formatRes, itemResistances, RES_CAP, RES_KEYS, zeroRes, type Re
 import { describeProfile, styleOf, type Settings } from "./settings.ts";
 import { addBonuses, itemStats, statsFromLines, type Bonuses } from "./stats.ts";
 import type { CharacterStats, CopiedItem, Store } from "./store.ts";
-import { verdictFor, type VerdictResult } from "./verdict.ts";
+import { jewelNote, verdictFor, type VerdictResult } from "./verdict.ts";
 import { weaponType } from "./weapons.ts";
 
 export interface ToolPaths {
@@ -471,7 +471,7 @@ export class Tools {
   guardarPuesto(item: ParsedItem, since: string): { slot?: Slot; text: string } {
     this.store.reload();
     const options: Slot[] = slotsFor(item);
-    if (!options.length) return { text: "No es una pieza de equipo: copia algo que lleves puesto." };
+    if (!options.length) return { text: isCharm(item) ? "Los viales no se guardan: sigue con las demás piezas." : "No es una pieza de equipo: copia algo que lleves puesto." };
     if (fits(item, "segunda_mano") && options[0] === "arma") options.push("segunda_mano");
     const gear = this.store.gear;
     const savedNow = (s: Slot) => (gear[s]?.savedAt ?? "") >= since;
@@ -553,15 +553,15 @@ export class Tools {
     return `Entraste al Acto ${act}: tus resistencias elementales bajan ${10 * diff}%. Calculo fuego ${next.fuego}%, hielo ${next.hielo}%, rayo ${next.rayo}%. Confírmalas con la tecla C.`;
   }
 
-  /** Veredicto rápido (MEJORA / REVISA / DESECHA) de un objeto frente a tu equipo guardado. */
+  /** Veredicto rápido (MEJORA / REVISA / DESECHA) de un objeto frente a tu equipo guardado. Siempre dice algo. */
   veredictoItem(item: ParsedItem): VerdictResult {
     this.store.reload();
     const ch = this.character();
-    const note = uncutGemNote(item, this.store.history, ch);
-    if (note) return note;
+    const { gear, history } = this.store;
     const slots = slotsFor(item);
-    if (isFlaskSlot(slots[0])) return flaskVerdict(item, slots[0], this.store.gear, ch);
-    return verdictFor(item, slots, this.store.gear, ch);
+    if (isFlaskSlot(slots[0])) return flaskVerdict(item, slots[0], gear, ch);
+    if (slots.length) return verdictFor(item, slots, gear, ch);
+    return uncutGemNote(item, history, ch) ?? charmVerdict(item, ch) ?? jewelNote(item, gear, ch) ?? otherNote(item);
   }
 
   veredicto(numero: number): string {
@@ -569,7 +569,6 @@ export class Tools {
     const entry = this.store.history[numero - 1];
     if (!entry) return `No hay un objeto número ${numero} en el historial (hay ${this.store.history.length}).`;
     const v = this.veredictoItem(entry.item);
-    if (v.verdict === "NO_APLICA") return v.body ? `${v.title}\n${v.body}` : `${itemLabel(entry.item)}: no es una pieza de equipo, no tiene veredicto.`;
     return `${v.title}\n${v.body}`;
   }
 

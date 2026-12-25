@@ -34,7 +34,16 @@ Haz **doble clic en `vigilar.cmd`** y deja esa ventana abierta. En el juego, Ctr
 | **⚠ REVISA** | Ganas de un lado y pierdes de otro (te dice cuánto), es un único, trae algo que no sé medir o todavía no cumples los requisitos |
 | **✖ DESECHA** | No le gana a lo que llevas, o no lo puedes usar con tu arma |
 
-También compara **frascos** con los tuyos, y con una **gema sin tallar** te dice si ya puedes usarla. El aviso no le quita el foco al juego, deja pasar los clics y se oculta solo en 7 segundos.
+También entiende otras cosas:
+
+- **Frascos:** los compara con los tuyos.
+- **Viales:** te dice si te sirven con tus resistencias de hoy. Uno de rayo no te da nada si tu rayo ya está en el tope.
+- **Joyas:** cuánto daño y aguante te suman en un engarce libre del árbol.
+- **Gemas sin tallar:** si ya puedes usarlas y cuánto suben las tuyas.
+
+Con lo demás (orbes, runas, llaves) sale un aviso gris: lo leyó, pero no hay nada que comparar. Si no sale ninguno, el bot no está corriendo o el juego está en pantalla completa exclusiva.
+
+El aviso no le quita el foco al juego, deja pasar los clics y se oculta solo en 7 segundos.
 
 En la ventana de `vigilar.cmd` hay un menú (escribes la letra y Enter):
 
@@ -137,7 +146,7 @@ npm run glosario   # regenera los nombres en español
 
 `node scripts/cli.ts` tiene las mismas funciones desde la terminal. Lo central está en [`src/stats.ts`](src/stats.ts) (leer modificadores), [`src/power.ts`](src/power.ts) (aguante y daño) y [`src/verdict.ts`](src/verdict.ts) (la decisión).
 
-**Límites conocidos:** el log mezcla las pasivas de todos tus personajes y no dice si una se tomó con punto normal o de set de armas; el `.build` no guarda qué atributo se eligió en los nodos «Atributo»; las joyas del árbol no se cuentan.
+**Límites conocidos:** el log mezcla las pasivas de todos tus personajes y no dice si una se tomó con punto normal o de set de armas; el `.build` no guarda qué atributo se eligió en los nodos «Atributo»; las joyas que ya tienes en el árbol no se cuentan.
 
 ## Créditos
 

@@ -190,7 +190,7 @@ server.registerTool(
     title: "Veredicto rápido de un objeto",
     description:
       "MEJORA / REVISA / DESECHA para un objeto copiado: calcula cuánto cambian el aguante, el daño (de hechizos o de ataques, según su perfil), el movimiento y el espíritu " +
-      "del personaje (con su nivel, equipo y árbol de pasivas) si se lo pone. También compara frascos y dice si ya puede usar una gema sin tallar. " +
+      "del personaje (con su nivel, equipo y árbol de pasivas) si se lo pone. También compara frascos, dice si un vial o una joya le sirve y si ya puede usar una gema sin tallar. " +
       "Es la misma regla del aviso sobre el juego. Es una estimación: no mide efectos de únicos ni mods con condiciones; para decidir con la build, analízalo completo.",
     inputSchema: {
       numero: z.number().int().min(1).max(300).default(1).describe("Qué objeto del historial: 1 = el último copiado."),

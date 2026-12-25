@@ -34,7 +34,6 @@ const ATTR_KEYS = ["str", "dex", "int"] as const;
 const DEFAULT_LEVEL = 30;
 
 interface Change {
-  slot: Slot;
   against?: ParsedItem;
   /** Cambios en %, con signo. */
   toughness: number;
@@ -54,9 +53,9 @@ interface Change {
 const pct = (after: number, before: number) => (before > 0 ? (after / before - 1) * 100 : 0);
 const elementOf = (ch: Character): DamageType => ch.element ?? "rayo";
 
-/** Cómo cambia tu personaje si `item` reemplaza lo que llevas en `slot`. */
-function compareTo(item: ItemStats, slot: Slot, gear: Gear, ch: Character, alsoRemove: Slot[] = []): Change {
-  const equipped = gear[slot]?.item;
+/** Cómo cambia tu personaje si `item` reemplaza lo que llevas en `slot`. Sin `slot`, se suma a todo lo tuyo. */
+function compareTo(item: ItemStats, slot: Slot | undefined, gear: Gear, ch: Character, alsoRemove: Slot[] = []): Change {
+  const equipped = slot && gear[slot]?.item;
   const old = equipped ? itemStats(equipped) : undefined;
   const level = ch.level ?? DEFAULT_LEVEL;
 
@@ -128,7 +127,7 @@ function compareTo(item: ItemStats, slot: Slot, gear: Gear, ch: Character, alsoR
     score += sockets * 2;
   }
 
-  return { slot, against: equipped, toughness, damage, move, spiritShort, score, details, notes, blockers: requirementsMissing(item, removed, gear, slot, ch) };
+  return { against: equipped, toughness, damage, move, spiritShort, score, details, notes, blockers: requirementsMissing(item, removed, gear, slot, ch) };
 }
 
 /** Solo las que cambian algo hoy: con el panel anotado, lo que ya pasa de 75% no se nombra. */
@@ -142,7 +141,7 @@ function resistanceChanges(before: Resistances, after: Resistances, known: boole
 }
 
 /** Requisitos que no cumples: los que el juego marca "(unmet)" y los que perderías al sacarte la pieza actual. */
-function requirementsMissing(item: ItemStats, removed: Bonuses, gear: Gear, slot: Slot, ch: Character): string[] {
+function requirementsMissing(item: ItemStats, removed: Bonuses, gear: Gear, slot: Slot | undefined, ch: Character): string[] {
   const out: string[] = [];
   const { req } = item;
   if (req.unmet.includes("level") || (ch.level && req.level > ch.level)) out.push(`pide nivel ${req.level}`);
@@ -196,7 +195,6 @@ function decide(c: Change): Verdict {
  */
 export function verdictFor(item: ParsedItem, slots: Slot[], gear: Gear, ch: Character = {}): VerdictResult {
   const name = (item.name ?? "Objeto").replace(/\s+/g, " ");
-  if (slots.length === 0) return { verdict: "NO_APLICA", title: name, body: "" };
   const type = weaponType(item);
   // Con un arma en cada mano, una de una mano puede reemplazar a cualquiera de las dos.
   if (slots[0] === "arma" && type?.kind === "ataque" && !type.twoHanded && weaponType(gear.segunda_mano?.item)?.kind === "ataque") {
@@ -243,7 +241,7 @@ export function verdictFor(item: ParsedItem, slots: Slot[], gear: Gear, ch: Char
   // Un arma de dos manos también saca lo de la segunda mano (menos el carcaj de un arco).
   const keepsQuiver = type?.family === "arco" && weaponType(gear.segunda_mano?.item)?.kind === "carcaj";
   const alsoRemove: Slot[] = weapon && type?.twoHanded && !keepsQuiver ? ["segunda_mano"] : [];
-  const options = slots.map((s) => compareTo(st, s, gear, ch, alsoRemove));
+  const options = slots.map((s) => ({ ...compareTo(st, s, gear, ch, alsoRemove), slot: s }));
   const best = options.reduce((a, b) => (b.score > a.score ? b : a));
   if (!best.against) {
     return build(
@@ -289,8 +287,25 @@ export function verdictFor(item: ParsedItem, slots: Slot[], gear: Gear, ch: Char
   return verdict === "DESECHA" ? build(verdict, lines) : build(verdict, [...lines, ...notes], best.blockers);
 }
 
+/** Una joya no reemplaza nada de lo que llevas: dice cuánto te suma en un engarce libre del árbol. */
+export function jewelNote(item: ParsedItem, gear: Gear, ch: Character): VerdictResult | undefined {
+  if (!/^(Joyas|Jewels)$/i.test(item.itemClass ?? "")) return undefined;
+  const name = item.name ?? "Joya";
+  const st = itemStats(item);
+  if (st.unidentified) return { verdict: "REVISA", title: `⚠ Sin identificar — ${name}`, body: "Identifícala y vuelve a copiarla." };
+  const c = compareTo(st, undefined, gear, ch);
+  const gains = Math.round(c.toughness) !== 0 || Math.round(c.damage) !== 0;
+  const [unknown] = unmeasured(st, ch.style);
+  const lines = [
+    `En un engarce de joya de tu árbol: ${gains ? headline(c).toLowerCase() : "casi no cambia nada de lo que sé medir."}`,
+    c.details.length ? `${c.details.join(", ")}.` : undefined,
+    unknown ? `No sé medir: ${unknown}.` : undefined,
+  ];
+  return { verdict: "NO_APLICA", title: `◆ ${name}`, body: lines.filter(Boolean).join("\n") };
+}
+
 /** Si tu pieza tiene runas y la nueva trae los engarces vacíos, cómo quedaría con las mismas runas. */
-function withYourRunes(st: ItemStats, best: Change, gear: Gear, ch: Character, alsoRemove: Slot[]): string | undefined {
+function withYourRunes(st: ItemStats, best: Change & { slot: Slot }, gear: Gear, ch: Character, alsoRemove: Slot[]): string | undefined {
   if (!st.freeSockets || !best.against) return undefined;
   const mine = itemStats(best.against);
   if (mine.freeSockets) return undefined;

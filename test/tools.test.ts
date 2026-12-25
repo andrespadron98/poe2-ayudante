@@ -8,7 +8,7 @@ import { createInterface } from "node:readline/promises";
 import { PassThrough } from "node:stream";
 import { pathToFileURL } from "node:url";
 import { ClientLog } from "../src/clientLog.ts";
-import { flaskStats, flaskVerdict, uncutGemNote } from "../src/consumables.ts";
+import { charmVerdict, flaskStats, flaskVerdict, uncutGemNote } from "../src/consumables.ts";
 import { parseItem } from "../src/item.ts";
 import { asker, numbers, plain } from "../src/console.ts";
 import { clientLogFrom, findClientLog, steamLibraries, styleOf } from "../src/settings.ts";
@@ -68,6 +68,58 @@ test("frascos: compara lo que recuperan, los usos y si quitan vida", () => {
   assert.match(clean.body, /no te quita vida/);
 });
 
+test("tu propio frasco se reconoce aunque le queden otras cargas", () => {
+  const charges = (n: number) => parseItem(LIFE.replace("cuando lo usas\n", `cuando lo usas\nActualmente tiene ${n} cargas\n`));
+  const v = flaskVerdict(charges(12), "frasco_vida", { frasco_vida: { item: charges(75) } }, { level: 31 });
+  assert.match(v.title, /Ya lo llevas puesto/);
+});
+
+const charm = (name: string, effect: string, trigger: string, level = 5) =>
+  parseItem(`Clase de objeto: Viales
+Rareza: Normal
+${name}
+--------
+Dura 4 segundos
+Consume 20 de 40 cargas cuando lo usas
+Actualmente tiene 0 cargas
+${effect}
+--------
+Requiere: Nivel ${level}
+--------
+Nivel de objeto: 25
+--------
+{ Mod. implícito }
+${trigger}
+--------
+Se usa automáticamente cuando cumples una determinada condición. Solo puede mantener sus cargas mientras está en el cinturón.
+`);
+
+test("viales de resistencia: sirven según lo que te falta para el tope", () => {
+  const topaz = charm("Vial de topacio", "+25% a la resistencia al rayo", "Se usa cuando recibes daño de rayo de un impacto");
+  const v = (rayo: number, level = 31) => charmVerdict(topaz, { level, res: { fuego: 73, hielo: 77, rayo, caos: 0 } })!;
+  assert.equal(v(83).verdict, "DESECHA");
+  assert.match(v(83).body, /No te sirve: tu resistencia al rayo está en 83% y el tope es 75%/);
+  // Sobre el tope por poco: al terminar el acto baja 10% y vuelve a servir. Después de la campaña ya no baja.
+  assert.equal(v(77).verdict, "REVISA");
+  assert.match(v(77).body, /Hoy casi no te sirve.*Guárdalo/);
+  assert.equal(v(77, 70).verdict, "DESECHA");
+  assert.match(v(67).body, /Te sirve:.*de 67% a 75%/);
+  assert.match(v(20).body, /de 20% a 45%/);
+  assert.match(charmVerdict(topaz, {})!.body, /anota tu panel/);
+  assert.equal(charmVerdict(parseItem(LIFE), {}), undefined);
+});
+
+test("los demás viales: dice qué hacen, si cubren más que uno de resistencia y si ya los puedes usar", () => {
+  const freeze = charm("Vial de deshielo", "Otorga inmunidad al congelamiento", "Se usa cuando te congelan", 12);
+  const ch = { level: 31, res: { fuego: 73, hielo: 77, rayo: 60, caos: 0 } };
+  const v = charmVerdict(freeze, ch)!;
+  assert.equal(v.verdict, "REVISA");
+  assert.match(v.body, /^Otorga inmunidad al congelamiento\. Se usa cuando te congelan\. Te cubre más que un vial de fuego o hielo/);
+  const gold = charm("Vial dorado", "Rareza de los objetos encontrados aumentada un 15%", "Se usa cuando matas a un enemigo raro o único", 50);
+  assert.doesNotMatch(charmVerdict(gold, ch)!.body, /Te cubre más/);
+  assert.match(charmVerdict(gold, ch)!.body, /pide nivel 50/);
+});
+
 test("gemas sin tallar: si ya la puedes usar y cuál de las tuyas sube", () => {
   const gem = (n: number) => parseItem(`Clase de objeto: Gemas de habilidad sin tallar\nRareza: Objetos monetarios\nGema de habilidad sin tallar (nivel ${n})\n--------\nCrea una gema de habilidad\n`);
   const spark = { item: parseItem("Clase de objeto: Gemas de habilidad\nRareza: Gema\nChispa\n--------\nHechizo, Rayo\nNivel: 7\n") };
@@ -123,6 +175,7 @@ test("modo guardar: cada pieza copiada va a su espacio, y los anillos y armas ll
   assert.equal(save(sword("Izquierda").raw), "arma");
   assert.equal(save(sword("Derecha").raw), "segunda_mano");
   assert.equal(save(LIFE), "frasco_vida");
+  assert.match(tools.guardarPuesto(charm("Vial de rubí", "+25% a la resistencia al fuego", "Se usa cuando"), since).text, /no se guardan/);
   assert.equal(save("Clase de objeto: Objetos monetarios apilables\nRareza: Objeto monetario\nOrbe\n--------\nx"), undefined);
   const said = tools.modoGuardar(false);
   assert.match(said, /Guardé: arma \(Izquierda\), segunda mano \(Derecha\), anillo 1 \(Uno\)/);
@@ -226,6 +279,26 @@ test("el vigilante guarda en modo guardar, da veredictos fuera de él y releva a
   // Tu misma pieza mejorada se reconoce y se guarda sola.
   copy(belt("Mío", 60));
   assert.match(store.gear.cinturon!.item.raw, /\+60/);
+  // Nunca se queda callado: lo que no se compara también responde, y un error también.
+  const other = (cls: string, name: string) => `Clase de objeto: ${cls}\nRareza: Normal\n${name}\n--------\nx`;
+  copy(other("Objetos monetarios apilables", "Orbe de caos"));
+  assert.match(said.at(-1)!, /◆ Orbe de caos\nLeído/);
+  copy(other("Mejora", "Runa glacial menor"));
+  assert.match(said.at(-1)!, /◆ Runa glacial menor\nVa en un engarce vacío/);
+  copy(other("Gemas de habilidad", "Chispa") + "\nNivel: 7");
+  assert.match(said.at(-1)!, /◆ Chispa\nLa tienes en nivel 7/);
+  copy(other("Algo nuevo", "Cosa rara"));
+  assert.match(said.at(-1)!, /◆ Cosa rara\nLeído/);
+  copy(other("Viales", "Vial raro"));
+  assert.match(said.at(-1)!, /REVISA — Vial raro/);
+  const works = tools.veredictoItem;
+  tools.veredictoItem = () => {
+    throw new Error("prueba");
+  };
+  copy(belt("Rompe", 1));
+  await new Promise((r) => setImmediate(r));
+  assert.match(said.at(-1)!, /No pude revisar ese objeto/);
+  tools.veredictoItem = works;
 
   watcher.stop();
   for (let i = 0; i < 50 && !spare.active; i++) await new Promise((r) => setTimeout(r, 100));

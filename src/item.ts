@@ -136,6 +136,10 @@ export function slotKindFor(itemClass?: string): ParsedItem["slotKind"] {
   return "otro";
 }
 
+/** Las cargas de un frasco cambian mientras juegas: no lo hacen otro objeto. */
+const RE_CHARGES = /^(?:Actualmente tiene|Currently has) .*$/gim;
+export const sameItem = (a: ParsedItem, b: ParsedItem): boolean => a.raw.replace(RE_CHARGES, "") === b.raw.replace(RE_CHARGES, "");
+
 /** Resumen corto en una línea, para listas. */
 export function itemLabel(item: ParsedItem): string {
   const parts = [item.name];

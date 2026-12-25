@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseItem } from "../src/item.ts";
 import { statsFromLines, zeroBonuses } from "../src/stats.ts";
-import { itemStats, verdictFor } from "../src/verdict.ts";
+import { itemStats, jewelNote, verdictFor } from "../src/verdict.ts";
 
 const OLD_HELMET = parseItem(`Clase de objeto: Cascos
 Rareza: Raro
@@ -51,6 +51,17 @@ test("MEJORA cuando solo gana", () => {
 test("DESECHA cuando solo pierde", () => {
   const v = verdictFor(OLD_HELMET, ["casco"], { casco: { item: NEW_HELMET } }, {});
   assert.equal(v.verdict, "DESECHA");
+});
+
+test("una joya se mide como algo que se suma, sin sacarte nada", () => {
+  const jewel = (mods: string) => parseItem(`Clase de objeto: Joyas\nRareza: Mágico\nZafiro\n--------\nNivel de objeto: 25\n--------\n${mods}\n--------\nColócala en un engarce de joya del Árbol de habilidades pasivas.`);
+  const ch = { level: 31, style: "hechizos" as const, element: "rayo" as const };
+  const v = jewelNote(jewel("Daño de hechizos aumentado un 12(5-15)%"), gear, ch)!;
+  assert.match(v.body, /En un engarce de joya de tu árbol: daño \+\d+%/);
+  assert.doesNotMatch(v.body, /-\d/);
+  assert.match(jewelNote(jewel("Daño de esbirros aumentado un 10%"), gear, ch)!.body, /casi no cambia nada/);
+  assert.match(jewelNote(jewel("Sin identificar"), gear, ch)!.title, /Sin identificar — Zafiro/);
+  assert.equal(jewelNote(NEW_HELMET, gear, ch), undefined);
 });
 
 test("lo que pasa de 75% no cuenta como ganancia", () => {

@@ -130,13 +130,13 @@ export class ItemWatcher {
       }
       this.o.log(`${how}: ${itemLabel(item)}`);
       const v = this.o.tools.veredictoItem(item);
-      if (v.verdict === "NO_APLICA" && !v.body) return;
       // Tu propia pieza mejorada (runa, calidad, engarce, orbe) se guarda sola como equipada.
       if (v.sameItemSlot) this.o.log(this.o.tools.equipar(item, v.sameItemSlot));
       await this.show(v.verdict === "MEJORA" || v.verdict === "REVISA" || v.verdict === "DESECHA" ? v.verdict : "INFO", v.title, v.body);
     } catch (e) {
-      // Un objeto raro no debe botar el vigilante a mitad de la partida.
+      // Un objeto raro no debe botar el vigilante a mitad de la partida, ni dejarlo callado.
       this.o.log(`no pude revisar el objeto: ${(e as Error).message}`);
+      await this.show("INFO", "◆ No pude revisar ese objeto", "Lo leí, pero trae algo que no entiendo.").catch(() => {});
     }
   }
 
