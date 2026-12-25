@@ -17,6 +17,7 @@ export interface BuildPassive {
 }
 
 export interface BuildSkill {
+  /** Id de la gema sin la ruta, como "SkillGemSpark". El nombre sale del glosario. */
   gem: string;
   supports: string[];
 }
@@ -63,8 +64,8 @@ export function parseBuild(text: string, file = "", modified = new Date(0)): Bui
       weaponSet: p.weapon_set === 1 || p.weapon_set === 2 ? p.weapon_set : 0,
     })),
     skills: (json.skills ?? []).map((s) => ({
-      gem: gemName(s.id),
-      supports: (s.support_skills ?? []).map((x) => gemName(x.id)),
+      gem: gemId(s.id),
+      supports: (s.support_skills ?? []).map((x) => gemId(x.id)),
     })),
   };
 }
@@ -93,29 +94,22 @@ export function findNewestBuild(dirs: string[]): string | undefined {
   return best?.file;
 }
 
+/** "Metadata/Items/Gems/SupportGemPierceThree" -> "SupportGemPierceThree". */
+const gemId = (id: string) => id.split("/").pop() ?? id;
+
 const NUMBER_SUFFIX: Record<string, string> = { Two: "II", Three: "III", Four: "IV", Five: "V" };
 
 /**
- * "Metadata/Items/Gems/SupportGemPierceThree" -> "Pierce III". El archivo solo trae ids en inglés;
- * el sufijo romano coincide con el del juego ("Perforar III", "Cénit II").
+ * "SupportGemPierceThree" -> "Pierce III", para una gema que todavía no está en el glosario. Es lo
+ * único que se puede sacar del id, y puede ser un nombre antiguo: "InspirationTwo" hoy es "Efficiency II".
  */
 export function gemName(id: string): string {
-  let n = id.split("/").pop() ?? id;
-  n = n.replace(/^(SkillGemAscendancy|SkillGem|SupportGem)/, "");
-  let suffix = "";
-  const m = /(Two|Three|Four|Five)$/.exec(n);
-  if (m) {
-    suffix = " " + NUMBER_SUFFIX[m[1]];
-    n = n.slice(0, -m[1].length);
-  }
-  const words = n
+  const [, name, version] = /^(?:SkillGemAscendancy|SkillGem|SupportGem)?(.*?)(Two|Three|Four|Five)?$/.exec(id)!;
+  const words = name
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
-    .replace(/ Of /g, " of ")
-    .replace(/^Vilentas\b/, "Vilenta's")
-    .replace(/^Zarokhs\b/, "Zarokh's")
-    .replace(/^Arbiters\b/, "Arbiter's");
-  return words + suffix;
+    .replace(/ Of /g, " of ");
+  return version ? `${words} ${NUMBER_SUFFIX[version]}` : words;
 }
 
 export function loadTree(file: string): PassiveTree | undefined {

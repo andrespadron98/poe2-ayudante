@@ -177,7 +177,9 @@ server.registerTool(
   "gemas_build",
   {
     title: "Gemas de la build",
-    description: "Lista las habilidades de la build de referencia y los soportes de cada una (nombres en inglés, como vienen en el archivo .build).",
+    description:
+      "Lista las habilidades de la build de referencia y los soportes de cada una, con el nombre que tienen hoy en el juego (español e inglés), " +
+      "el nivel de gema sin tallar que pide cada una y la versión anterior que se puede tallar mientras tanto.",
     inputSchema: {
       archivo: z.string().optional().describe("Ruta de un .build específico. Por defecto, el más reciente."),
     },

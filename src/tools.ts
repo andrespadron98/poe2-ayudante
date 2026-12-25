@@ -1,6 +1,7 @@
 import {
   comparePassives,
   findNewestBuild,
+  gemName,
   loadBuild,
   loadTree,
   PassiveLog,
@@ -13,7 +14,7 @@ import {
 } from "./build.ts";
 import type { ClientLog } from "./clientLog.ts";
 import { charmVerdict, flaskVerdict, isCharm, isFlaskSlot, otherNote, uncutGemNote } from "./consumables.ts";
-import { bilingual, loadGlossary } from "./glossary.ts";
+import { bilingual, earlierVersions, loadGlossary } from "./glossary.ts";
 import { readClipboardItemOnce } from "./clipboard.ts";
 import fs from "node:fs";
 import path from "node:path";
@@ -412,18 +413,31 @@ export class Tools {
     return out.join("\n");
   }
 
-  /** Habilidades y soportes de la build de referencia. */
+  /** Habilidades y soportes de la build de referencia, con la gema sin tallar que pide cada uno. */
   gemasBuild(archivo?: string): string {
     const build = this.resolveBuild(archivo);
     if (typeof build === "string") return build;
-    const out = [`## Gemas de la build "${build.name}"`, `Archivo: ${build.file}`, ""];
-    out.push("| Habilidad | Soportes |", "|---|---|");
-    for (const s of build.skills) out.push(`| ${bilingual(s.gem)} | ${s.supports.length ? s.supports.map((x) => bilingual(x)).join(", ") : "—"} |`);
+    const gems = loadGlossary()?.gemas ?? {};
+    const name = (id: string) => (gems[id] ? `${gems[id].es} (${gems[id].en})` : gemName(id));
+    const out = [`## Gemas de la build "${build.name}"`, `Archivo: ${build.file}`];
+    for (const s of build.skills) {
+      const gem = gems[s.gem];
+      const from = !gem ? "" : gem.nivel ? `: gema de ${gem.tipo} de nivel ${gem.nivel}` : ": no se talla, la da un objeto o la ascendencia";
+      out.push("", `### ${name(s.gem)}${from}`);
+      for (const id of s.supports) {
+        const { tipo, nivel } = gems[id] ?? {};
+        // En las gemas que lanzan otras (Lanzahechizos, Blasfemia) lo que va adentro puede ser una habilidad.
+        const kind = tipo === "asistencia" ? "" : `gema de ${tipo} de `;
+        const need = tipo === "linaje" ? ": de linaje, no se talla" : nivel ? `: ${kind}nivel ${nivel}` : "";
+        const earlier = earlierVersions(id, gems).map((g) => `${g.es} (nivel ${g.nivel})`);
+        out.push(`- ${name(id)}${need}${earlier.length ? `. Mientras tanto: ${earlier.join(" o ")}` : ""}`);
+      }
+      if (!s.supports.length) out.push("- Sin soportes");
+    }
     out.push(
       "",
-      (loadGlossary()
-        ? "_Nombres en español como en tu juego, con el inglés entre paréntesis. "
-        : "_Nombres en inglés (corre `npm run glosario` para tenerlos en español). ") +
+      "_El nivel es el de la gema sin tallar que necesitas. Las de asistencia de nivel 2 salen desde zonas de nivel 16, " +
+        "las de 3 desde 33, las de 4 desde 45 y las de 5 desde 55. " +
         "En la ventana de tallado, la pestaña con el nombre de la build marca con \"!\" las gemas de la build y esconde las demás: para ver todas, usa las otras pestañas._",
     );
     return out.join("\n");

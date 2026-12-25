@@ -4,6 +4,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { comparePassives, gemName, parseBuild, PassiveLog, readPassivesFromLines, resolvePassives, type PassiveTree } from "../src/build.ts";
+import { ClientLog } from "../src/clientLog.ts";
+import { bilingual, earlierVersions, loadGlossary, type Gem } from "../src/glossary.ts";
+import { Store } from "../src/store.ts";
+import { Tools } from "../src/tools.ts";
 
 const BUILD = JSON.stringify({
   name: "Prueba",
@@ -43,12 +47,11 @@ const LOG = [
   "2026/12/18 21:05:58 592510984 3ef23181 [INFO Client 27324] #Alguien: Has recibido 9 puntos de habilidad pasiva de set de armas.",
 ];
 
-test("nombres de gemas legibles desde los ids del .build", () => {
-  assert.equal(gemName("Metadata/Items/Gems/SupportGemPierceThree"), "Pierce III");
-  assert.equal(gemName("Metadata/Items/Gem/SupportGemZenithTwo"), "Zenith II");
-  assert.equal(gemName("Metadata/Items/Gem/SupportGemVilentasPropulsion"), "Vilenta's Propulsion");
-  assert.equal(gemName("Metadata/Items/Gems/SkillGemOrbOfStorms"), "Orb of Storms");
-  assert.equal(gemName("Metadata/Items/Gem/SkillGemAscendancyElementalStorm"), "Elemental Storm");
+test("una gema que no está en el glosario muestra un nombre legible sacado de su id", () => {
+  assert.equal(gemName("SupportGemPierceThree"), "Pierce III");
+  assert.equal(gemName("SkillGemOrbOfStorms"), "Orb of Storms");
+  assert.equal(gemName("SkillGemAscendancyElementalStorm"), "Elemental Storm");
+  assert.equal(gemName("OtraCosa"), "Otra Cosa");
 });
 
 test("pasivas del log: tomadas menos devueltas, y puntos de set sin contar el chat", () => {
@@ -97,7 +100,7 @@ test("el log de pasivas se lee una vez y después solo lo nuevo", () => {
 
 test("compara contra la build: fuera, set de armas, faltantes y ascendencia", () => {
   const build = parseBuild(BUILD);
-  assert.equal(build.skills[0].gem, "Spark");
+  assert.deepEqual(build.skills[0], { gem: "SkillGemSpark", supports: ["SupportGemPierceThree", "SupportGemVilentasPropulsion"] });
   const cmp = comparePassives(build, readPassivesFromLines(LOG).allocated, TREE);
   assert.deepEqual(cmp.offBuild.map((p) => p.id), ["rara"]);
   assert.deepEqual(cmp.inBuild.find((p) => p.id === "es_red")?.weaponSet, 1);
@@ -106,23 +109,69 @@ test("compara contra la build: fuera, set de armas, faltantes y ascendencia", ()
   assert.equal(cmp.buildPointCount, 4); // sin misión ni ascendencia
 });
 
-test("glosario: español con alias, sufijos romanos y nivel I implícito", async () => {
-  const { bilingual, toSpanish } = await import("../src/glossary.ts");
-  const g = {
-    fuente: "",
-    generado: "",
-    terminos: {
-      melding: { en: "Melding", es: "Fusión", seccion: "Notables" },
-      zenithii: { en: "Zenith II", es: "Cénit II", seccion: "Gemas de asistencia" },
-      overabundancei: { en: "Overabundance I", es: "Sobreabundancia I", seccion: "Gemas de asistencia" },
-      concentratedarea: { en: "Concentrated Area", es: "Área concentrada", seccion: "Gemas de asistencia" },
-      vilentaspropulsion: { en: "Vilentas Propulsion", es: "Propulsión de Vilenta", seccion: "Asistencias de linaje" },
-    },
-  };
+test("glosario: pasivas en español con el inglés entre paréntesis", () => {
+  const g = { fuente: "", generado: "", gemas: {}, terminos: { melding: { en: "Melding", es: "Fusión", seccion: "Notables" }, eclipse: { en: "Eclipse", es: "Eclipse", seccion: "Notables" } } };
   assert.equal(bilingual("Melding", g), "Fusión (Melding)");
-  assert.equal(toSpanish("Zenith II", g), "Cénit II");
-  assert.equal(toSpanish("Overabundance", g), "Sobreabundancia");
-  assert.equal(toSpanish("Concentrated Effect", g), "Área concentrada");
-  assert.equal(toSpanish("Vilenta's Propulsion", g), "Propulsión de Vilenta");
-  assert.equal(bilingual("Interlude", g), "Interlude");
+  assert.equal(bilingual("Eclipse", g), "Eclipse"); // se llama igual en los dos idiomas
+  assert.equal(bilingual("Sin Traducir", g), "Sin Traducir");
+});
+
+test("versiones anteriores: la misma gema con menos nivel, y las que reemplaza una de linaje", () => {
+  const gem = (en: string, nivel?: number, tipo: Gem["tipo"] = "asistencia"): Gem => ({ en, es: en, tipo, ...(nivel ? { nivel } : {}) });
+  const gems = {
+    SupportGemInspiration: gem("Efficiency I", 1),
+    SupportGemInspirationTwo: gem("Efficiency II", 4),
+    SupportGemWildshards: gem("Wildshards I", 3),
+    SupportGemWildshardsTwo: gem("Wildshards II", 5),
+    SupportGemWildshardsThree: gem("Sione's Temper", undefined, "linaje"),
+    // Comparten el id, pero son gemas distintas: una no sirve en vez de la otra.
+    SupportGemAcceleration: gem("Projectile Acceleration", 1),
+    SupportGemAccelerationTwo: gem("Phasing", 4),
+  };
+  const names = (id: string) => earlierVersions(id, gems).map((g) => g.en);
+  assert.deepEqual(names("SupportGemInspirationTwo"), ["Efficiency I"]);
+  assert.deepEqual(names("SupportGemInspiration"), []);
+  assert.deepEqual(names("SupportGemWildshardsThree"), ["Wildshards I", "Wildshards II"]);
+  assert.deepEqual(names("SupportGemAccelerationTwo"), []);
+  assert.deepEqual(names("SupportGemNoExiste"), []);
+});
+
+test("gemas_build: nombre de hoy, gema sin tallar que pide cada una y con qué partir", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "poe2-gemas-"));
+  const id = (name: string) => ({ id: `Metadata/Items/Gems/${name}` });
+  const skill = (name: string, ...supports: string[]) => ({ ...id(name), support_skills: supports.map(id) });
+  fs.writeFileSync(
+    path.join(dir, "prueba.build"),
+    JSON.stringify({
+      name: "Prueba",
+      skills: [
+        skill("SkillGemFrostBomb", "SupportGemStripAway", "SupportGemInspirationTwo", "SupportGemWildshardsThree", "SupportGemNuevaTwo"),
+        skill("SkillGemSpellslinger", "SkillGemComet"),
+        skill("SkillGemManaRemnants"),
+      ],
+    }),
+  );
+  const tools = new Tools(new Store(dir, 5), new ClientLog("no-existe.txt"), undefined, { clientLog: "no-existe.txt", buildDirs: [dir], treeFile: "no-existe.json", iconsDir: dir });
+  const lines = tools.gemasBuild().split("\n");
+  const has = (line: string) => assert.ok(lines.includes(line), `falta "${line}" en:\n${lines.join("\n")}`);
+  has("### Bomba de escarcha (Frost Bomb): gema de habilidad de nivel 1");
+  has("- Exposición potente (Potent Exposure): nivel 2");
+  has("- Eficiencia II (Efficiency II): nivel 4. Mientras tanto: Eficiencia I (nivel 1)");
+  has("- Temperamento de Sione (Sione's Temper): de linaje, no se talla. Mientras tanto: Esquirlas salvajes I (nivel 3) o Esquirlas salvajes II (nivel 5)");
+  has("- Nueva II"); // una gema de un parche más nuevo que el glosario
+  has("### Lanzahechizos (Spellslinger): no se talla, la da un objeto o la ascendencia");
+  has("- Cometa (Comet): gema de habilidad de nivel 11");
+  has("### Remanentes de maná (Mana Remnants): gema de espíritu de nivel 4");
+  has("- Sin soportes");
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("el glosario incluido trae todas las gemas con nombre en español, y su nivel si se tallan", () => {
+  const gems = Object.entries(loadGlossary()!.gemas);
+  assert.ok(gems.length > 1000, `solo hay ${gems.length} gemas`);
+  for (const [id, g] of gems) {
+    assert.match(id, /^\w+$/);
+    assert.ok(g.en && g.es && !/DNT|UNUSED/.test(g.en), id);
+    assert.ok(g.nivel === undefined || (g.nivel >= 1 && g.nivel <= 20 && g.tipo !== "linaje"), `${id}: nivel ${g.nivel}`);
+  }
 });

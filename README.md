@@ -54,7 +54,7 @@ En la ventana de `vigilar.cmd` hay un menú (escribes la letra y Enter):
 | `p` | Anotar tu panel (tecla C) |
 | `r` | Cambiar con qué pegas: hechizos o ataques, y el tipo de daño |
 | `b` | Tus pasivas contra tu build: qué te falta, qué tomaste fuera y si te sobran puntos |
-| `g` | Las gemas de tu build, con sus soportes |
+| `g` | Las gemas de tu build, con sus soportes y el nivel de gema sin tallar que pide cada uno |
 | `i` | Lo que el bot sabe de tu personaje, para compararlo con tu panel |
 
 Algunas cosas se actualizan solas: tu nivel y tus pasivas (del log del juego), tu propia pieza cuando la mejoras con un orbe o una runa y la copias de nuevo, y las resistencias que pierdes al entrar a un acto nuevo.
@@ -152,7 +152,7 @@ npm run check      # tipos
 npm run smoke      # levanta el servidor MCP y llama a las herramientas
 npm run arbol      # baja de nuevo el árbol de pasivas (después de un parche)
 npm run iconos     # baja de nuevo los dibujos y nombres de los objetos (después de un parche)
-npm run glosario   # regenera los nombres en español
+npm run glosario   # regenera los nombres en español y los niveles de las gemas (después de un parche)
 ```
 
 `node scripts/cli.ts` tiene las mismas funciones desde la terminal. Lo central está en [`src/stats.ts`](src/stats.ts) (leer modificadores), [`src/power.ts`](src/power.ts) (aguante y daño) y [`src/verdict.ts`](src/verdict.ts) (la decisión). Las capturas se leen en [`src/stash.ts`](src/stash.ts), con comparación de imágenes común y corriente, sin IA.
@@ -161,7 +161,7 @@ npm run glosario   # regenera los nombres en español
 
 ## Créditos
 
-- Nombres en español ([`recursos/GLOSARIO.md`](recursos/GLOSARIO.md)): de [poe2db.tw](https://poe2db.tw/sp/).
+- Nombres en español ([`recursos/GLOSARIO.md`](recursos/GLOSARIO.md)): los de las pasivas, de [poe2db.tw](https://poe2db.tw/sp/); los de las gemas y su nivel, de [RePoE](https://repoe-fork.github.io/poe2/).
 - Árbol de pasivas: se baja al instalar desde [HivemindOverlord/poe2-mcp](https://github.com/HivemindOverlord/poe2-mcp). No se incluye aquí.
 - Dibujos y nombres de los objetos: se bajan, si quieres, desde [RePoE](https://repoe-fork.github.io/poe2/). No se incluyen aquí.
 - Precisión de los monstruos por nivel: [ExileDB](https://exiledb.com/tools/defence).

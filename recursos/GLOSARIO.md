@@ -1,8 +1,8 @@
 # Glosario Path of Exile 2: inglés → español
 
-Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe2db.tw/sp/) el 19-12-2026. Se regenera con `npm run glosario`. Úsalo para buscar en el árbol de pasivas (la lupa) o en la ventana de tallado de gemas.
+Nombres oficiales del cliente en español al 25-12-2026: las pasivas, de [poe2db.tw/sp](https://poe2db.tw/sp/); las gemas, de [RePoE](https://repoe-fork.github.io/poe2/). Se regenera con `npm run glosario`. Úsalo para buscar en el árbol de pasivas (la lupa) o en la ventana de tallado de gemas. El nivel de cada gema es el de la gema sin tallar que pide.
 
-## Notables (1326)
+## Notables (1328)
 
 | Inglés | Español |
 |---|---|
@@ -421,6 +421,7 @@ Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe
 | Exploit the Elements | Explotación de los elementos |
 | Explosive Empowerment | Potenciación explosiva |
 | Explosive Impact | Impacto explosivo |
+| Explosives Expert | Experto en explosivos |
 | Exposed to the Cosmos | Exposición al cosmos |
 | Exposed to the Inferno | Exposición al infierno |
 | Exposed to the Storm | Expuesto a la tormenta |
@@ -546,6 +547,7 @@ Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe
 | Hallowed | Santificado |
 | Hard to Kill | Duro de matar |
 | Harmonic Generator | Generador armónico |
+| Harmony of Elements | Armonía de los elementos |
 | Harmony Within | Armonía interior |
 | Harness the Elements | Control de los elementos |
 | Harsh Winter | Invierno duro |
@@ -624,6 +626,7 @@ Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe
 | Inevitability | Inevitabilidad |
 | Infernal Covenant | Cónclave infernal |
 | Infernal Limit | Límite infernal |
+| Infinite Incantation | Conjuro infinito |
 | Infused Edge | Filo infundido |
 | Infused Flesh | Carne infundida |
 | Infused Limits | Límites infundidos |
@@ -893,7 +896,7 @@ Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe
 | Prolonged Fury | Furia prolongada |
 | Prosperos Blade | Filo de Prospero |
 | Prosperos Due | La deuda de Prospero |
-| Prosperos Pact | El pacto de Prospero |
+| Prosperos Pact | Pacto de Prospero |
 | Protraction | Prolongación |
 | Psychic Fragmentation | Fragmentación psíquica |
 | Punctured Lung | Pulmón perforado |
@@ -1008,7 +1011,6 @@ Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe
 | Self Sacrificing | Autosacrificio |
 | Shadow Dancing | Baile de sombras |
 | Shaper of Storms | Creadora de tormentas |
-| Shaper of Winter | Creadora de invierno |
 | Shared Teachings | Enseñanzas compartidas |
 | Sharpened Claw | Garra afilada |
 | Sharpened Storm | Tormenta afilada |
@@ -1376,1248 +1378,894 @@ Nombres oficiales del cliente en español, sacados de [poe2db.tw/sp](https://poe
 | Withering Disintegration | Desintegración marchitante |
 | Zealots Oath | Juramento del fanático |
 
-## Gemas de habilidad (524)
+## Gemas de habilidad (224)
+
+| Inglés | Español | Nivel |
+|---|---|---|
+| Ancestral Cry | Grito ancestral | 13 |
+| Arc | Arco eléctrico | 5 |
+| Arctic Howl | Aullido ártico | 5 |
+| Armour Breaker | Rompearmaduras | 3 |
+| Armour Piercing Rounds | Saetas perforadoras de armadura | 1 |
+| Artillery Ballista | Balista de artillería | 7 |
+| Ball Lightning | Bola de rayos | 11 |
+| Barrage | Aluvión | 5 |
+| Bind Spectre | Vincular espectro | 7 |
+| Blade Conduit | Conducto de filos | 9 |
+| Blade of Night | Filo de la noche | 3 |
+| Blade Plunge | Clavada de filos | 5 |
+| Blade Vortex | Vórtice de filos | 11 |
+| Blood Hunt | Cacería de sangre | 7 |
+| Blood Rage | Furia de sangre | 7 |
+| Bloodhound's Mark | Señal del sabueso | 9 |
+| Bloodied Blade | Hoja ensangrentada | 1 |
+| Bone Cage | Jaula de huesos | 3 |
+| Bone Offering | Ofrenda de hueso | 11 |
+| Boneshatter | Destrozahuesos | 1 |
+| Bonestorm | Tormenta de huesos | 5 |
+| Charged Slash | Corte cargado | 1 |
+| Charged Staff | Báculo cargado | 9 |
+| Cluster Grenade | Granada de racimo | 13 |
+| Cluster Trap | Trampa de racimo | 13 |
+| Cobra Lash | Latigazo de cobra | 5 |
+| Comet | Cometa | 11 |
+| Concussive Trap | Trampa conmocionante | 3 |
+| Contagion | Contagio | 1 |
+| Contingency Plan | Plan de contingencia | 11 |
+| Cross Slash | Corte cruzado | 7 |
+| Cull The Weak | Acabar con el débil | 3 |
+| Cyclone | Ciclón | 7 |
+| Dark Effigy | Efigie oscura | 9 |
+| Despair | Desesperación | 9 |
+| Detonate | Detonar | 9 |
+| Detonate Dead | Detonar muertos | 7 |
+| Detonating Arrow | Flecha detonadora | 9 |
+| Devour | Devorar | 5 |
+| Disengage | Retroceso | 1 |
+| Duplicity | Duplicidad | 9 |
+| Earthquake | Terremoto | 1 |
+| Earthrend | Desgarro terrestre | 3 |
+| Earthshatter | Foco sísmico | 7 |
+| Echoing Strikes | Golpes resonantes | 9 |
+| Eclipse | Eclipse | 13 |
+| Electrocuting Arrow | Flecha paralizante | 5 |
+| Electrocution Trap | Trampa paralizante | 9 |
+| Elemental Sundering | Pulso elemental | 11 |
+| Elemental Weakness | Debilidad elemental | 7 |
+| Ember Fusillade | Ráfaga de brasas | 5 |
+| Emergency Reload | Recarga de emergencia | 11 |
+| Enfeeble | Debilitar | 3 |
+| Engage | Agresión | 1 |
+| Entangle | Enredo | 1 |
+| Escape Shot | Disparo de huida | 1 |
+| Essence Drain | Drenar esencia | 3 |
+| Ethereal Knives | Cuchillos etéreos | 1 |
+| Eviscerate | Eviscerar | 11 |
+| Explosive Grenade | Granada explosiva | 1 |
+| Explosive Shot | Disparo explosivo | 7 |
+| Explosive Spear | Lanza explosiva | 1 |
+| Eye of Winter | Ojo del invierno | 13 |
+| Falling Thunder | Rayo atronador | 1 |
+| Fangs of Frost | Colmillos de escarcha | 3 |
+| Fire Trap | Trampa de fuego | 5 |
+| Fireball | Bola de fuego | 3 |
+| Firestorm | Tormenta de fuego | 11 |
+| Flame Breath | Aliento de llamas | 13 |
+| Flame Wall | Muro de fuego | 1 |
+| Flameblast | Explosión de llamas | 13 |
+| Flash Grenade | Granada aturdidora | 3 |
+| Flicker Strike | Golpe repentino | 13 |
+| Forge Hammer | Martillo de la forja | 9 |
+| Fortifying Cry | Grito fortificador | 9 |
+| Fragmentation Rounds | Saetas de fragmentación | 1 |
+| Freezing Mark | Señal congelante | 7 |
+| Freezing Salvo | Salva congelante | 3 |
+| Freezing Trap | Trampa helada | 1 |
+| Frost Bomb | Bomba de escarcha | 1 |
+| Frost Darts | Dardos de escarcha | 3 |
+| Frost Wall | Muro de hielo | 9 |
+| Frostbolt | Descarga de escarcha | 5 |
+| Frozen Locus | Epicentro helado | 1 |
+| Furious Slam | Embate furioso | 1 |
+| Fury of the Mountain | Furia de la montaña | 5 |
+| Galvanic Rounds | Saetas galvánicas | 5 |
+| Gas Arrow | Flecha de gas | 7 |
+| Gas Grenade | Granada de gas | 5 |
+| Gathering Storm | Tormenta inminente | 13 |
+| Glacial Bolt | Saeta glacial | 7 |
+| Glacial Cascade | Cascada glacial | 1 |
+| Glacial Lance | Lanzada glacial | 7 |
+| Gladiator's Prowess | Destreza del gladiador | 9 |
+| Haemorrhage | Hemorragia | 3 |
+| Hailstorm Rounds | Saetas de granizo | 11 |
+| Hammer of the Gods | Martillo de los dioses | 13 |
+| Hexblast | Explosión maléfica | 11 |
+| High Velocity Rounds | Saetas de alta velocidad | 3 |
+| Ice Nova | Nova de hielo | 1 |
+| Ice Shards | Esquirlas de hielo | 5 |
+| Ice Shot | Disparo de hielo | 5 |
+| Ice Strike | Golpe de hielo | 5 |
+| Ice-Tipped Arrows | Flechas de punta helada | 9 |
+| Incendiary Shot | Disparo incendiario | 3 |
+| Incinerate | Incinerar | 9 |
+| Infernal Cry | Grito infernal | 3 |
+| Intimidate | Intimidación | 3 |
+| Killing Palm | Palma mortal | 1 |
+| Leap Slam | Salto con impacto | 7 |
+| Lightning Arrow | Flecha de rayo | 1 |
+| Lightning Conduit | Conducto de rayo | 13 |
+| Lightning Rod | Pararrayos | 1 |
+| Lightning Spear | Lanza de rayos | 3 |
+| Lightning Warp | Teletransporte de rayo | 9 |
+| Living Bomb | Bomba viviente | 3 |
+| Lunar Assault | Asalto lunar | 1 |
+| Lunar Blessing | Bendición lunar | 13 |
+| Magnetic Salvo | Salva magnética | 13 |
+| Mana Tempest | Tempestad de maná | 7 |
+| Mantra of Destruction | Mantra de destrucción | 9 |
+| Molten Blast | Explosión fundida | 5 |
+| Molten Forge | Forja fundida | 1 |
+| Nightmare | Pesadilla | 13 |
+| Null Trap | Trampa nula | 11 |
+| Oil Barrage | Aluvión de aceite | 9 |
+| Oil Grenade | Granada de aceite | 9 |
+| Orb of Storms | Orbe de tormentas | 5 |
+| Pain Offering | Ofrenda de dolor | 5 |
+| Perfect Strike | Golpe perfecto | 5 |
+| Perforate | Perforación | 5 |
+| Permafrost Bolts | Saetas de escarcha permanente | 1 |
+| Pestilent Volley | Salva pestilente | 3 |
+| Plasma Blast | Explosión de plasma | 13 |
+| Poison Trap | Trampa de veneno | 7 |
+| Poisonburst Arrow | Flecha de estallido venenoso | 1 |
+| Primal Strikes | Golpes primitivos | 9 |
+| Profane Ritual | Ritual profano | 7 |
+| Rain of Arrows | Lluvia de flechas | 9 |
+| Rain of Steel | Lluvia de acero | 13 |
+| Raise Zombie | Levantar zombi | 5 |
+| Rake | Tajo | 3 |
+| Rampage | Descontrol | 11 |
+| Rapid Assault | Asalto rápido | 5 |
+| Rapid Shot | Disparo rápido | 5 |
+| Rending Dash | Finta desgarradora | 5 |
+| Resonating Shield | Escudo resonante | 5 |
+| Rolling Magma | Bola de magma | 3 |
+| Rolling Slam | Embate rodante | 1 |
+| Sand Scour | Erosión por arena | 1 |
+| Sandblast | Explosión de arena | 13 |
+| Seismic Cry | Grito sísmico | 11 |
+| Shadow Assault | Asalto sombrío | 5 |
+| Shadow Extraction | Extracción de sombras | 7 |
+| Shattering Palm | Palma fragmentadora | 11 |
+| Shield Charge | Carga con escudo | 3 |
+| Shield Wall | Muro protector | 7 |
+| Shock and Awe | Electrocución y pavor | 13 |
+| Shockburst Shards | Esquirlas de estallido eléctrico | 9 |
+| Shockchain Arrow | Flecha de cadena electrocutante | 11 |
+| Shockwave Totem | Tótem de onda sísmica | 3 |
+| Shroud | Ocultación | 1 |
+| Siege Ballista | Balista de asedio | 9 |
+| Siege Cascade | Cascada de asedio | 13 |
+| Siphoning Strike | Golpe de sustracción | 7 |
+| Skeletal Arsonist | Pirómano esqueleto | 3 |
+| Skeletal Brute | Bruto esqueleto | 13 |
+| Skeletal Cleric | Clérigo esqueleto | 13 |
+| Skeletal Frost Mage | Mago de escarcha esqueleto | 5 |
+| Skeletal Reaver | Desgarrador esqueleto | 9 |
+| Skeletal Sniper | Tirador esqueleto | 1 |
+| Skeletal Storm Mage | Mago de tormentas esqueleto | 11 |
+| Skewer | Ensartar | 7 |
+| Slicing Winds | Vientos cortantes | 7 |
+| Snap | Ruptura | 3 |
+| Snipe | Disparo certero | 3 |
+| Sniper's Mark | Señal del tirador | 7 |
+| Soul Extraction | Extracción de almas | 11 |
+| Soul Offering | Ofrenda de almas | 13 |
+| Spark | Chispa | 1 |
+| Spear of Solaris | Lanza de Solaris | 13 |
+| Spearfield | Campo de lanzas | 5 |
+| Spiral Volley | Salva espiralada | 13 |
+| Staggering Palm | Palma desestabilizadora | 3 |
+| Stampede | Estampida | 11 |
+| Storm Lance | Lanzada de tormentas | 5 |
+| Storm Wave | Ola de tormenta | 7 |
+| Stormblast Bolts | Saetas de tormenta explosiva | 11 |
+| Stormcaller Arrow | Flecha invocadora de tormentas | 3 |
+| Sunder | Fisurar | 9 |
+| Supercharged Slam | Embate sobrecargado | 11 |
+| Tame Beast | Domar bestia | 7 |
+| Tempest Bell | Campana de tempestad | 3 |
+| Tempest Flurry | Arrebato de tempestad | 5 |
+| Temporal Chains | Cadenas temporales | 7 |
+| Thrashing Vines | Enredaderas destructoras | 9 |
+| Thunderous Leap | Salto atronador | 9 |
+| Thunderstorm | Tormenta atronadora | 5 |
+| Tornado | Tornado | 11 |
+| Tornado Shot | Disparo de tornado | 11 |
+| Toxic Domain | Dominio tóxico | 13 |
+| Toxic Growth | Crecimiento tóxico | 5 |
+| Twister | Torbellino | 1 |
+| Unearth | Exhumar | 1 |
+| Vaulting Impact | Embate impetuoso | 5 |
+| Vine Arrow | Flecha de enredaderas | 3 |
+| Viper Strike | Golpe de víbora | 1 |
+| Viper's Bite | Mordida de la víbora | 9 |
+| Volcanic Fissure | Fisura volcánica | 7 |
+| Volcano | Volcán | 1 |
+| Voltaic Grenade | Granada voltaica | 7 |
+| Voltaic Mark | Señal voltaica | 7 |
+| Vulnerability | Vulnerabilidad | 7 |
+| Walking Calamity | Calamidad andante | 13 |
+| Wave of Frost | Ola de escarcha | 7 |
+| Whirling Assault | Asalto giratorio | 11 |
+| Whirling Blades | Filos giratorios | 7 |
+| Whirling Slash | Corte giratorio | 1 |
+| Whirlwind Lance | Lanzada de remolino | 11 |
+| Whispers of the Damned | Susurros de los condenados | 5 |
+| Wind Blast | Golpe de viento | 3 |
+| Wind Serpent's Fury | Furia de la serpiente del viento | 13 |
+| Wing Blast | Explosión alada | 3 |
+| Worldcutter | Cortamundos | 11 |
+
+## Gemas de espíritu (67)
+
+| Inglés | Español | Nivel |
+|---|---|---|
+| Alchemist's Boon | Bendición del alquimista | 4 |
+| Ancestral Warrior Totem | Tótem de guerrero ancestral | 13 |
+| Arcane Parry | Parada arcana | 4 |
+| Archmage | Archimago | 14 |
+| Arctic Armour | Armadura ártica | 4 |
+| Attrition | Atrición | 4 |
+| Barkskin | Piel de corteza | 8 |
+| Barrier Invocation | Conjuración de barrera | 8 |
+| Berserk | Barbarie | 14 |
+| Blasphemy | Blasfemia | 8 |
+| Blink | Parpadeo | 8 |
+| Briarpatch | Zona espinosa | 4 |
+| Cast on Critical | Lanzar al infligir impactos críticos | 14 |
+| Cast on Dodge | Lanzar al esquivar rodando | 14 |
+| Cast on Elemental Ailment | Lanzar al infligir estado alterado elemental | 14 |
+| Cast on Minion Death | Lanzar con muerte de esbirro | 8 |
+| Charge Regulation | Regulación de cargas | 14 |
+| Cloak of Darkness | Manto de oscuridad | 14 |
+| Combat Frenzy | Frenesí de combate | 8 |
+| Convalescence | Convalecencia | 4 |
+| Defiance Banner | Estandarte de desafío | 8 |
+| Dread Banner | Estandarte de pavor | 14 |
+| Elemental Conflux | Confluencia elemental | 14 |
+| Elemental Invocation | Conjuración elemental | 8 |
+| Eternal Rage | Furia eterna | 14 |
+| Feral Invocation | Conjuración salvaje | 14 |
+| Ferocious Roar | Rugido feroz | 7 |
+| Ghost Dance | Baile de fantasmas | 4 |
+| Grim Bargain | Trato sombrío | 8 |
+| Grim Feast | Festín sombrío | 4 |
+| Hand of Chayula | Mano de Chayula | 9 |
+| Herald of Ash | Heraldo de ceniza | 4 |
+| Herald of Blood | Heraldo de sangre | 4 |
+| Herald of Ice | Heraldo de hielo | 4 |
+| Herald of Plague | Heraldo de plaga | 8 |
+| Herald of Thunder | Heraldo de trueno | 4 |
+| Iron Ward | Barrera de hierro | 4 |
+| Jagged Edge | Hoja dentada | 4 |
+| Lingering Illusion | Ilusión persistente | 8 |
+| Magma Barrier | Barrera de magma | 4 |
+| Mana Remnants | Remanentes de maná | 4 |
+| Mortar Cannon | Cañón de mortero | 11 |
+| Overwhelming Presence | Presencia abrumadora | 8 |
+| Plague Bearer | Portador de plaga | 4 |
+| Pounce | Acometida | 3 |
+| Projected Mirage | Ilusión proyectada | 8 |
+| Raging Spirits | Espíritus encolerizados | 4 |
+| Ravenous Swarm | Enjambre voraz | 4 |
+| Reaper's Invocation | Conjuración de la parca | 14 |
+| Rhoa Mount | Montura de rhoa | 14 |
+| Sacrifice | Sacrificio | 14 |
+| Savage Fury | Furia salvaje | 4 |
+| Scavenged Plating | Placas saqueadas | 4 |
+| Scrap Collector | Recolección de chatarra | 4 |
+| Seething Metal | Metal hirviente | 4 |
+| Shard Scavenger | Recolector de esquirlas | 8 |
+| Siphon Elements | Drenaje de elementos | 8 |
+| Spell Totem | Tótem de hechizos | 7 |
+| Spirits of Solerai | Espíritus de Solerai | 4 |
+| Time of Need | Momento de necesidad | 8 |
+| Trail of Caltrops | Rastro de abrojos | 8 |
+| Trinity | Trinidad | 14 |
+| War Banner | Estandarte de guerra | 4 |
+| Weaver's Trap | Trampa del tejedor | 13 |
+| Wind Dancer | Bailarín del viento | 4 |
+| Withering Presence | Presencia marchitante | 4 |
+| Wolf Pack | Manada de lobos | 8 |
+
+## Gemas de asistencia (488)
+
+| Inglés | Español | Nivel |
+|---|---|---|
+| Abiding Hex | Maleficio duradero | 2 |
+| Abundant Remnants I | Remanentes abundantes I | 2 |
+| Abundant Remnants II | Remanentes abundantes II | 4 |
+| Accelerated Growth | Crecimiento acelerado | 2 |
+| Acrimony | Acritud | 2 |
+| Acute Affliction | Aflicción aguda | 5 |
+| Adhesive Grenades I | Granadas adhesivas I | 2 |
+| Adhesive Grenades II | Granadas adhesivas II | 3 |
+| Advancing Storm | Tormenta inminente | 4 |
+| Aftershock I | Réplica I | 2 |
+| Aftershock II | Réplica II | 4 |
+| Alignment I | Alineación I | 3 |
+| Alignment II | Alineación II | 4 |
+| Ambrosia I | Ambrosía I | 2 |
+| Ambrosia II | Ambrosía II | 3 |
+| Ammo Conservation I | Conservación de munición I | 2 |
+| Ammo Conservation II | Conservación de munición II | 4 |
+| Amplification | Amplificación | 2 |
+| Ancestral Advantage | Ventaja ancestral | 3 |
+| Ancestral Call I | Llamado ancestral I | 4 |
+| Ancestral Call II | Llamado ancestral II | 5 |
+| Ancestral Crescendo | Crescendo ancestral | 5 |
+| Ancestral Inferno | Infierno ancestral | 4 |
+| Arcane Surge | Sobrecarga arcana | 1 |
+| Armour Demolisher I | Demolición de armadura I | 1 |
+| Armour Demolisher II | Demolición de armadura II | 3 |
+| Armour Explosion | Explosión de armadura | 1 |
+| Armour Implosion | Implosión de armadura | 3 |
+| Astral Projection | Proyección astral | 3 |
+| Atmospheric Mana | Maná atmosférico | 5 |
+| Barbs I | Púas I | 3 |
+| Barbs II | Púas II | 5 |
+| Battershout | Grito vapuleador | 1 |
+| Beguiling Shades | Sombras cautivantes | 3 |
+| Behead I | Decapitación I | 2 |
+| Behead II | Decapitación II | 3 |
+| Bidding I | Comando I | 2 |
+| Bidding II | Comando II | 4 |
+| Biting Frost I | Escarcha cortante I | 3 |
+| Biting Frost II | Escarcha cortante II | 5 |
+| Blade Eruption | Erupción de filos | 1 |
+| Blazing Critical | Criticidad abrasadora | 4 |
+| Blinding Potency | Potencia cegadora | 5 |
+| Blood Reave | Saqueo sangriento | 4 |
+| Bloodthirst | Sed de sangre | 2 |
+| Bone Shrapnel | Metralla de hueso | 2 |
+| Boundless Energy I | Energía ilimitada I | 2 |
+| Boundless Energy II | Energía ilimitada II | 4 |
+| Bounty | Botín | 2 |
+| Brambleslam | Embate de matorral | 5 |
+| Break Endurance | Quebrar aguante | 2 |
+| Break Posture | Romper postura | 3 |
+| Breaking Pin | Retención destructora | 1 |
+| Brink I | Brío I | 1 |
+| Brink II | Brío II | 3 |
+| Brittle Armour | Armadura frágil | 3 |
+| Brutality I | Brutalidad I | 1 |
+| Brutality II | Brutalidad II | 2 |
+| Burgeon I | Florecimiento I | 1 |
+| Burgeon II | Florecimiento II | 4 |
+| Burning Inscription | Inscripción ardiente | 4 |
+| Burst Nova | Nova explosiva | 4 |
+| Bursting Plague | Plaga pustulosa | 2 |
+| Cadence | Cadencia | 2 |
+| Calculated Traps | Trampas calculadas | 4 |
+| Caltrops | Abrojos | 3 |
+| Cannibalism I | Canibalismo I | 3 |
+| Cannibalism II | Canibalismo I | 4 |
+| Catalysing Elements | Elementos catalizadores | 5 |
+| Chain I | Encadenamiento I | 1 |
+| Chain II | Encadenamiento II | 2 |
+| Chain III | Encadenamiento III | 5 |
+| Chain Reaction | Reacción en cadena | 3 |
+| Chaos Attunement | Adaptación al caos | 3 |
+| Chaos Mastery | Maestría de caos | 5 |
+| Chaotic Freeze | Congelamiento caótico | 3 |
+| Charge Inhibitor | Inhibidor de cargas | 2 |
+| Charge Profusion I | Profusión de cargas I | 1 |
+| Charge Profusion II | Profusión de cargas II | 5 |
+| Charged Mark | Señal cargada | 5 |
+| Charged Shots I | Disparos cargados I | 3 |
+| Charged Shots II | Disparos cargados II | 5 |
+| Charged Sparks | Chispas cargadas | 2 |
+| Clarity I | Claridad I | 1 |
+| Clarity II | Claridad II | 4 |
+| Clash | Choque | 3 |
+| Cleaving Stance | Postura hendidora | 3 |
+| Close Combat I | Combate cercano I | 3 |
+| Close Combat II | Combate cercano II | 5 |
+| Cloud Of Vipers | Mata de víboras | 3 |
+| Cold Attunement | Adaptación al hielo | 1 |
+| Cold Exposure | Exposición al hielo | 4 |
+| Cold Inhibitor | Inhibidor de hielo | 4 |
+| Cold Mastery | Maestría de hielo | 5 |
+| Combo Finisher I | Finalizador de combo I | 1 |
+| Combo Finisher II | Finalizador de combo II | 3 |
+| Combustion | Combustión | 3 |
+| Compound Fracture | Fractura compuesta | 3 |
+| Compressed Duration I | Duración reducida I | 1 |
+| Compressed Duration II | Duración reducida II | 3 |
+| Conceal | Ocultamiento | 1 |
+| Concentrated Area | Área concentrada | 1 |
+| Concoct I | Elaboración de sustancias I | 2 |
+| Concoct II | Elaboración de sustancias II | 4 |
+| Concussive Spells | Hechizos conmocionantes | 4 |
+| Considered Casting | Lanzamiento calculado | 2 |
+| Controlled Destruction | Destrucción controlada | 1 |
+| Controlled Hazard | Peligro controlado | 4 |
+| Cool Headed | Sangre fría | 3 |
+| Cooldown Recovery I | Recuperación de enfriamiento I | 3 |
+| Cooldown Recovery II | Recuperación de enfriamiento II | 4 |
+| Corpse Conservation | Conservación de cadáveres | 3 |
+| Corrosion | Corrosión | 1 |
+| Corrupting Cry I | Grito corruptor I | 3 |
+| Corrupting Cry II | Grito corruptor II | 5 |
+| Coursing Current | Flujo de corriente | 1 |
+| Crater | Cráter | 2 |
+| Crazed Minions | Esbirros enloquecidos | 4 |
+| Creeping Chill | Escalofrío | 1 |
+| Crescendo I | Crescendo I | 1 |
+| Crescendo II | Crescendo II | 4 |
+| Crystalline Shards | Esquirlas cristalinas | 1 |
+| Culling Strike I | Golpe de gracia I | 4 |
+| Culling Strike II | Golpe de gracia II | 5 |
+| Culmination I | Culminación I | 3 |
+| Culmination II | Culminación II | 5 |
+| Cursed Ground | Suelo maldito | 3 |
+| Danse Macabre | Danza macabra | 2 |
+| Dark Torture | Tortura oscura | 5 |
+| Deadly Herald | Heraldo mortal | 3 |
+| Deadly Poison I | Veneno mortífero I | 2 |
+| Deadly Poison II | Veneno mortífero II | 4 |
+| Deadly Resolve | Resolución letal | 3 |
+| Deatheater | Necrofagia | 4 |
+| Deathmarch | Marcha mortal | 2 |
+| Decay | Decaimiento | 3 |
+| Decaying Hex | Maleficio de decaimiento | 3 |
+| Deep Cuts I | Cortes profundos I | 3 |
+| Deep Cuts II | Cortes profundos II | 5 |
+| Deep Freeze | Ultracongelación | 1 |
+| Defensive Stance | Postura defensiva | 2 |
+| Defy I | Desafío I | 2 |
+| Defy II | Desafío II | 5 |
+| Delayed Gratification | Gratificación demorada | 2 |
+| Delayed Reaction | Reacción tardía | 4 |
+| Deliberation | Deliberación | 3 |
+| Derange | Enloquecer | 4 |
+| Direstrike I | Golpe desesperado I | 2 |
+| Direstrike II | Golpe desesperado II | 4 |
+| Dismember I | Desmembrar I | 1 |
+| Dismember II | Desmembrar II | 3 |
+| Double Barrel I | Cañón doble I | 1 |
+| Double Barrel II | Cañón doble II | 2 |
+| Double Barrel III | Cañón doble III | 5 |
+| Drain Ailments | Drenaje de estados alterados | 3 |
+| Durability I | Durabilidad I | 2 |
+| Durability II | Durabilidad II | 4 |
+| Echoing Cry | Grito resonante | 4 |
+| Efficiency I | Eficiencia I | 1 |
+| Efficiency II | Eficiencia II | 4 |
+| Electrocute | Paralizar | 2 |
+| Electromagnetism | Electromagnetismo | 3 |
+| Elemental Armament I | Armamento elemental I | 1 |
+| Elemental Armament II | Armamento elemental II | 2 |
+| Elemental Army | Ejército elemental | 1 |
+| Elemental Confluence | Confluencia elemental | 5 |
+| Elemental Discharge | Descarga elemental | 3 |
+| Elemental Focus | Concentración elemental | 3 |
+| Elemental Penetration | Penetración elemental | 2 |
+| Embitter | Amargar | 2 |
+| Encroaching Ground | Suelo expansivo | 2 |
+| Enduring Impact I | Impacto duradero I | 1 |
+| Enduring Impact II | Impacto duradero II | 4 |
+| Energy Capacitor | Condensador de energía | 3 |
+| Energy Retention | Retención de energía | 3 |
+| Enraged Warcry I | Grito de guerra enfurecido I | 4 |
+| Enraged Warcry II | Grito de guerra enfurecido II | 5 |
+| Eroding Sands | Arena erosionadora | 1 |
+| Escalating Poison | Veneno intensificado | 1 |
+| Escalating Totems | Tótems intensificadores | 3 |
+| Essence Harvest | Extracción de esencia | 3 |
+| Eternal Flame I | Llama eterna I | 1 |
+| Eternal Flame II | Llama eterna II | 3 |
+| Eternal Mark | Señal eterna | 3 |
+| Excision | Escisión | 3 |
+| Execute I | Ejecutar I | 1 |
+| Execute II | Ejecutar II | 4 |
+| Execute III | Ejecutar III | 5 |
+| Expand | Expansión | 5 |
+| Expanse | Extensión | 1 |
+| Exploit Weakness | Explotar debilidad | 2 |
+| Explosive Retreat | Retirada explosiva | 2 |
+| Exposing Cry | Grito de exposición | 4 |
+| Extraction | Extracción | 3 |
+| Fan The Flames I | Avivar las llamas I | 2 |
+| Fan The Flames II | Avivar las llamas II | 4 |
+| Feeding Frenzy I | Frenesí voraz I | 3 |
+| Feeding Frenzy II | Frenesí voraz II | 4 |
+| Fiery Death | Muerte ardiente | 2 |
+| Find Weakness | Encontrar debilidad | 1 |
+| Fire Attunement | Adaptación al fuego | 1 |
+| Fire Exposure | Exposición al fuego | 4 |
+| Fire Inhibitor | Inhibidor de fuego | 4 |
+| Fire Mastery | Maestría de fuego | 5 |
+| Fist of War I | Puño de guerra I | 1 |
+| Fist of War II | Puño de guerra II | 3 |
+| Fist of War III | Puño de guerra III | 5 |
+| Fluke | Casualidad | 3 |
+| Focused Curse | Maldición concentrada | 2 |
+| Font of Anger | Fuente de ira | 1 |
+| Font of Blood | Fuente de sangre | 2 |
+| Font of Mana | Fuente de maná | 2 |
+| Fork | Bifurcar | 3 |
+| Fortress I | Fortaleza I | 1 |
+| Fortress II | Fortaleza II | 3 |
+| Freeze | Congelamiento | 2 |
+| Frenzied Riposte | Respuesta frenética | 2 |
+| Fresh Clip | Peine recargado | 2 |
+| From the Icy Brink | Desde el umbral helado | 4 |
+| Frost Nexus | Núcleo de escarcha | 2 |
+| Frostfire | Fuego helado | 3 |
+| Frozen Spite | Rencor helado | 2 |
+| Galvanising Blades I | Filos galvanizados I | 1 |
+| Galvanising Blades II | Filos galvanizados II | 3 |
+| Gambleshot | Disparo de azar | 3 |
+| Glacier | Glaciar | 2 |
+| Glorious Carnage | Matanza gloriosa | 1 |
+| Gorge | Atracón | 2 |
+| Gouge | Destrozar | 2 |
+| Grounding Rod | Vara de descarga | 3 |
+| Growing Storm | Tormenta expansiva | 4 |
+| Haemocrystals | Hemocristales | 2 |
+| Hardy Totems I | Tótems resistentes I | 2 |
+| Hardy Totems II | Tótems resistentes II | 4 |
+| Harmonic Remnants I | Remanentes armónicos I | 2 |
+| Harmonic Remnants II | Remanentes armónicos II | 3 |
+| Heavy Projectiles I | Proyectiles pesados I | 1 |
+| Heavy Projectiles II | Proyectiles pesados II | 3 |
+| Heavy Swing | Giro pesado | 4 |
+| Heft | Peso | 5 |
+| Heightened Accuracy I | Precisión mejorada I | 1 |
+| Heightened Accuracy II | Precisión mejorada II | 3 |
+| Heightened Charges | Cargas potenciadas | 2 |
+| Heightened Curse | Maldición mejorada | 5 |
+| Herbalism I | Herbología I | 2 |
+| Herbalism II | Herbología II | 4 |
+| Hex Bloom | Proliferación maléfica | 2 |
+| Hit and Run | Ataque y retirada | 4 |
+| Holy Descent | Descenso sagrado | 5 |
+| Hourglass | Reloj de arena | 1 |
+| Hulking Minions | Esbirros descomunales | 4 |
+| Ice Bite I | Mordida de hielo I | 1 |
+| Ice Bite II | Mordida de hielo II | 3 |
+| Icicle | Carámbano | 2 |
+| Ignite I | Quemadura I | 1 |
+| Ignite II | Quemadura II | 3 |
+| Ignite III | Quemadura III | 5 |
+| Imminent Doom | Perdición inminente | 1 |
+| Immolate | Inmolar | 3 |
+| Impact Shockwave | Onda expansiva impactante | 1 |
+| Impale | Empalar | 4 |
+| Impaling Blade I | Filo empalador I | 1 |
+| Impaling Blade II | Filo empalador II | 3 |
+| Impaling Blade III | Filo empalador III | 5 |
+| Impending Doom | Perdición inminente | 1 |
+| Infernal Empowerment | Potenciación infernal | 1 |
+| Infernal Legion I | Legión infernal I | 2 |
+| Infernal Legion II | Legión infernal II | 5 |
+| Inferno | Infierno | 4 |
+| Infusion Inhibitor | Inhibidor de infusiones | 2 |
+| Inner Rage | Furia interna | 5 |
+| Innervate | Irrigar | 1 |
+| Intense Agony | Agonía intensa | 2 |
+| Jagged Ground | Suelo irregular | 2 |
+| Knockback | Empuje | 3 |
+| Last Gasp | Último aliento | 1 |
+| Lasting Shock | Electrocución duradera | 2 |
+| Life Drain | Drenaje de vida | 1 |
+| Life Leech I | Absorción de vida I | 2 |
+| Life Leech II | Absorción de vida II | 3 |
+| Life Leech III | Absorción de vida III | 5 |
+| Lifetap | Transfusión de vida | 2 |
+| Lightning Attunement | Adaptación al rayo | 1 |
+| Lightning Exposure | Exposición al rayo | 4 |
+| Lightning Inhibitor | Inhibidor de rayo | 4 |
+| Lightning Mastery | Maestría de rayo | 5 |
+| Living Lightning I | Rayo viviente I | 2 |
+| Living Lightning II | Rayo viviente II | 4 |
+| Long Fuse I | Mecha larga I | 4 |
+| Long Fuse II | Mecha larga II | 5 |
+| Longshot I | Tiro largo I | 2 |
+| Longshot II | Tiro largo II | 3 |
+| Loyalty | Lealtad | 2 |
+| Lunar Bombardment | Bombardeo lunar | 2 |
+| Magnified Area I | Área magnificada I | 1 |
+| Magnified Area II | Área magnificada II | 3 |
+| Maim | Lisiar | 2 |
+| Malignant Growth | Crecimiento maligno | 5 |
+| Mana Flare | Destello de maná | 2 |
+| Mana Leech | Absorción de maná | 2 |
+| Mark for Death I | Señal de muerte I | 2 |
+| Mark for Death II | Señal de muerte II | 4 |
+| Mark of Siphoning I | Señal de absorción I | 1 |
+| Mark of Siphoning II | Señal de absorción II | 4 |
+| Master's Will | Voluntad del maestro | 5 |
+| Measured Ammo Conservation | Conservación de munición medida | 5 |
+| Meat Shield I | Escudo de carne I | 1 |
+| Meat Shield II | Escudo de carne II | 3 |
+| Minion Instability | Inestabilidad de esbirros | 2 |
+| Minion Mastery | Maestría de esbirros | 5 |
+| Minion Pact I | Pacto de esbirros I | 1 |
+| Minion Pact II | Pacto de esbirros II | 4 |
+| Minion Splash I | Daño colateral de esbirros I | 2 |
+| Minion Splash II | Daño colateral de esbirros II | 5 |
+| Mobility | Movilidad | 3 |
+| Momentum | Impulso | 2 |
+| Multishot I | Disparo múltiple I | 1 |
+| Multishot II | Disparo múltiple II | 2 |
+| Multitrap | Trampa múltiple | 4 |
+| Muster | Congregación | 3 |
+| Mysticism I | Misticismo I | 2 |
+| Mysticism II | Misticismo II | 4 |
+| Neural Overload | Sobrecarga neural | 3 |
+| Nimble Reload | Recarga veloz | 4 |
+| Nova Projectiles | Proyectiles de nova | 2 |
+| Open Wound | Herida abierta | 1 |
+| Open Wound II | Herida abierta II | 5 |
+| Opening Move | Apertura | 1 |
+| Overabundance I | Sobreabundancia I | 1 |
+| Overabundance II | Sobreabundancia II | 4 |
+| Overamplification | Amplificación excesiva | 4 |
+| Overchannel | Sobrecanalización | 2 |
+| Overpowering Fury | Furia dominante | 3 |
+| Payload | Carga | 4 |
+| Perfected Endurance | Aguante perfeccionado | 4 |
+| Perfection | Perfección | 4 |
+| Perpetual Charge | Carga perpetua | 1 |
+| Persistent Ground I | Suelo persistente I | 2 |
+| Persistent Ground II | Suelo persistente II | 5 |
+| Pervasive Profanity | Obscenidad penetrante | 5 |
+| Phasing | Traspasar | 4 |
+| Physical Mastery | Maestría física | 5 |
+| Pierce I | Perforar I | 1 |
+| Pierce II | Perforar II | 3 |
+| Pierce III | Perforar III | 5 |
+| Pin | Retención | 1 |
+| Pinned | Retenido | 2 |
+| Planned Fuse | Detonación planificada | 5 |
+| Poison Spores | Esporas venenosas | 3 |
+| Polar Sparks | Chispas polares | 4 |
+| Potent Exposure | Exposición potente | 2 |
+| Practical Magic | Magia práctica | 3 |
+| Practiced Combo | Combo practicado | 3 |
+| Precision I | Exactitud I | 1 |
+| Precision II | Exactitud II | 4 |
+| Profanity | Obscenidad | 1 |
+| Projectile Acceleration | Aceleración de proyectiles | 1 |
+| Prolonged Duration I | Duración prolongada I | 1 |
+| Prolonged Duration II | Duración prolongada II | 3 |
+| Prolonged Electrocution | Parálisis prolongada | 3 |
+| Punch Through | Golpe contundente | 3 |
+| Puppet Master I | Titiritero I | 2 |
+| Puppet Master II | Titiritero II | 4 |
+| Pure Brutality | Brutalidad pura | 5 |
+| Pursuit I | Persecución I | 1 |
+| Pursuit II | Persecución II | 3 |
+| Pursuit III | Persecución III | 5 |
+| Quench | Extinción | 1 |
+| Quill Burst | Estallido de espinas | 3 |
+| Rage I | Furia I | 1 |
+| Rage II | Furia II | 4 |
+| Rage III | Furia III | 5 |
+| Rageforged I | Forjado con furia I | 4 |
+| Rageforged II | Forjado con furia II | 5 |
+| Raging Cry | Grito enfurecedor | 2 |
+| Rapid Attacks I | Ataques rápidos I | 1 |
+| Rapid Attacks II | Ataques rápidos II | 4 |
+| Rapid Casting I | Lanzamiento rápido I | 1 |
+| Rapid Casting II | Lanzamiento rápido II | 4 |
+| Rapid Clip | Peine rápido | 4 |
+| Rearm I | Rearmar I | 1 |
+| Rearm II | Rearmar II | 5 |
+| Refraction I | Refracción I | 2 |
+| Refraction II | Refracción II | 3 |
+| Relentless Stun | Aturdimiento incesante | 5 |
+| Remnant Potency | Potencia de remanentes | 3 |
+| Remnant Resonance | Resonancia de remanentes | 5 |
+| Reprieve | Alivio | 3 |
+| Resilient Shades I | Sombras resilientes I | 2 |
+| Resilient Shades II | Sombras resilientes II | 5 |
+| Retaliate I | Represalia I | 2 |
+| Retaliate II | Represalia II | 4 |
+| Retreat I | Retirada I | 1 |
+| Retreat II | Retirada II | 3 |
+| Retreat III | Retirada III | 5 |
+| Ricochet I | Rebote I | 2 |
+| Ricochet II | Rebote II | 4 |
+| Rip | Rasguño | 3 |
+| Rising Tempest | Tempestad creciente | 2 |
+| Ritualistic Curse | Maldición ritualística | 3 |
+| Sacrificial Lamb I | Chivo expiatorio I | 1 |
+| Sacrificial Lamb II | Chivo expiatorio II | 3 |
+| Sacrificial Offering | Ofrenda sacrificial | 3 |
+| Salvo | Salva | 3 |
+| Sand and Death | Arena y muerte | 4 |
+| Sandstorm | Tormenta de arena | 2 |
+| Scattered Fragments | Fragmentos dispersos | 5 |
+| Searing Flame I | Llama abrasadora I | 2 |
+| Searing Flame II | Llama abrasadora II | 3 |
+| Searing Flame III | Llama abrasadora III | 4 |
+| Second Wind I | Segundo aliento I | 2 |
+| Second Wind II | Segundo aliento II | 4 |
+| Second Wind III | Segundo aliento III | 5 |
+| Seismic Upheaval | Agitación sísmica | 5 |
+| Selfless Remnants | Remanentes altruistas | 5 |
+| Sharpened Blades | Filos lacerantes | 2 |
+| Shattering Parry | Parada fragmentadora | 1 |
+| Shifting Rapid Casting | Lanzamiento rápido cambiante | 5 |
+| Shock | Electrocución | 1 |
+| Shock Conduction I | Conducción eléctrica I | 2 |
+| Shocking Leap | Salto electrocutante | 2 |
+| Short Fuse I | Mecha corta I | 2 |
+| Short Fuse II | Mecha corta II | 4 |
+| Sitting Duck | Blanco fácil | 3 |
+| Skitterbots | Robots escurridizos | 5 |
+| Skittering Stone I | Roca escurridiza I | 2 |
+| Skittering Stone II | Roca escurridiza II | 4 |
+| Slow Potency | Potencia lenta | 1 |
+| Soul Drain | Drenaje de alma | 3 |
+| Spectral Staggershot | Disparo desestabilizador espectral | 5 |
+| Spectral Twinshot | Disparo gemelo espectral | 5 |
+| Spectral Volley | Salva espectral | 4 |
+| Spell Cascade | Cascada de hechizos | 1 |
+| Spell Echo | Eco de hechizo | 2 |
+| Splinter Totem I | Tótem de astillas I | 3 |
+| Splinter Totem II | Tótem de astillas II | 5 |
+| Splintering Ice | Hielo quebradizo | 1 |
+| Static Shocks | Descargas electrostáticas | 3 |
+| Steadfast I | Inalterable I | 1 |
+| Steadfast II | Inalterable II | 3 |
+| Stoicism I | Estoicismo I | 3 |
+| Stoicism II | Estoicismo II | 5 |
+| Stomping Ground | Pisotón | 1 |
+| Stormfire | Fuego eléctrico | 3 |
+| Streamlined Rounds | Saetas aerodinámicas | 3 |
+| Strong Hearted | Fuerte de corazón | 3 |
+| Stun I | Aturdimiento I | 2 |
+| Stun II | Aturdimiento II | 4 |
+| Stunforged | Forjado con aturdimiento | 1 |
+| Subjugation | Subyugación | 5 |
+| Supercritical | Supercrítico | 3 |
+| Surprise Attack | Ataque sorpresa | 2 |
+| Swift Affliction I | Aflicción veloz I | 1 |
+| Swift Affliction II | Aflicción veloz II | 3 |
+| Tear | Rasgadura | 3 |
+| Tectonic Ground | Suelo tectónico | 5 |
+| Tectonic Slams | Embates tectónicos | 2 |
+| Thornskin I | Piel de espinas I | 2 |
+| Thornskin II | Piel de espinas II | 4 |
+| Thrill of the Kill I | Emoción asesina I | 1 |
+| Thrill of the Kill II | Emoción asesina II | 3 |
+| Tireless | Incansable | 1 |
+| Toxic Residue | Residuo tóxico | 3 |
+| Unleash | Descarga | 1 |
+| Unstable Ground | Suelo inestable | 1 |
+| Upheaval | Agitación | 1 |
+| Urgent Totems I | Tótems urgentes I | 2 |
+| Urgent Totems II | Tótems urgentes II | 3 |
+| Vampirism | Vampirismo | 1 |
+| Vanguard I | Vanguardia I | 1 |
+| Vanguard II | Vanguardia II | 3 |
+| Verglas | Escarcha | 3 |
+| Vitality I | Vitalidad I | 1 |
+| Vitality II | Vitalidad II | 4 |
+| Volatile Shades | Sombras volátiles | 1 |
+| Volcanic Eruption | Erupción volcánica | 2 |
+| Volt | Voltio | 2 |
+| Warm Blooded | Sangre caliente | 3 |
+| Wasting Hex | Maleficio desgastante | 3 |
+| Wildfire | Fuego desatado | 2 |
+| Wildshards I | Esquirlas salvajes I | 3 |
+| Wildshards II | Esquirlas salvajes II | 5 |
+| Wind Blades | Filos de viento | 5 |
+| Window of Opportunity I | Ventana de oportunidad I | 1 |
+| Window of Opportunity II | Ventana de oportunidad II | 5 |
+| Withering Touch | Toque marchitante | 1 |
+| Zenith I | Cénit I | 1 |
+| Zenith II | Cénit II | 3 |
+
+## Asistencias de linaje (93)
 
 | Inglés | Español |
 |---|---|
-| Abyssal Pact | Pacto abisal |
-| Accelerated Growth | Crecimiento acelerado |
-| Acidic Concoction | Sustancia ácida |
-| Alchemists Boon | Bendición del alquimista |
-| Align Fate | Alinear el destino |
-| Ancestral Cry | Grito ancestral |
-| Ancestral Spirits | Espíritus ancestrales |
-| Ancestral Warrior Totem | Tótem de guerrero ancestral |
-| Anchor Drop | Caída de ancla |
-| Animus Exchange | Intercambio de ánima |
-| Animus Splinters | Astillas de ánima |
-| Arc | Arco eléctrico |
-| Arcane Parry | Parada arcana |
-| Archmage | Archimago |
-| Arctic Armour | Armadura ártica |
-| Arctic Cyclone | Ciclón ártico |
-| Arctic Howl | Aullido ártico |
-| Arctic Tomb | Tumba ártica |
-| Armour Breaker | Rompearmaduras |
-| Armour Piercing Rounds | Saetas perforadoras de armadura |
-| Artillery Ballista | Balista de artillería |
-| Assassins Mark | Señal del asesino |
-| Attrition | Atrición |
-| Axe Slash | Hachazo |
-| Azmerian Swarms | Enjambres azmerianos |
-| Azmerian Wolf | Lobo azmeriano |
-| Ball Lightning | Bola de rayos |
-| Barkskin | Piel de corteza |
-| Barrage | Aluvión |
-| Barrier Invocation | Conjuración de barrera |
-| Batwing Brume | Bruma de murciélagos |
-| Beetle Swarm | Enjambre de escarabajos |
-| Berserk | Barbarie |
-| Bind Spectre | Vincular espectro |
-| Bitter Dead | Muertos implacables |
-| Black Powder Blitz | Bombardeo de pólvora |
-| Blade Conduit | Conducto de filos |
-| Blade of Night | Filo de la noche |
-| Blade Plunge | Clavada de filos |
-| Blade Vortex | Vórtice de filos |
-| Blades of the Blackguard | Filos de los guardias negros |
-| Blasphemy | Blasfemia |
-| Blazing Glare | Resplandor ardiente |
-| Blazing Vortex | Vórtice ardiente |
-| Bleeding Concoction | Sustancia sangrienta |
-| Blessing of Lunaris | Bendición de Lunaris |
-| Blink | Parpadeo |
-| Blood Boil | Forúnculo sangriento |
-| Blood Hunt | Cacería de sangre |
-| Blood of the Arena | Sangre de la arena |
-| Blood Rage | Furia de sangre |
-| Blood Reservoir | Depósito de sangre |
-| Blood Sacrifice | Sacrificio de sangre |
-| Bloodhounds Mark | Señal del sabueso |
-| Bloodied Blade | Hoja ensangrentada |
-| Bloodmoon Crystals | Cristales de la luna de sangre |
-| Bloodstalker | Acechador sangriento |
-| Bone Blast | Explosión de huesos |
-| Bone Cage | Jaula de huesos |
-| Bone Offering | Ofrenda de hueso |
-| Bone Shrapnel | Metralla de hueso |
-| Boneshatter | Destrozahuesos |
-| Bonespear Field | Campo de lanzas de hueso |
-| Bonestorm | Tormenta de huesos |
-| Bow Shot | Disparo con arco |
-| Briarpatch | Zona espinosa |
-| Bunkerbuster | Destructor de búnkeres |
-| Burning Effigy | Efigie ardiente |
-| Bursting Fen Toad | Sapo de pantano explosivo |
-| Cackling Companions | Compañeros hiénidos |
-| Cadigans Masterwork | Obra maestra de Cadigan |
-| Candlemakers Incinerate | Incinerar del candelero |
-| Cast on Block | Lanzar al bloquear |
-| Cast on Charm Use | Lanzar al usar vial |
-| Cast on Critical | Lanzar al infligir impactos críticos |
-| Cast on Dodge | Lanzar al esquivar rodando |
-| Cast on Elemental Ailment | Lanzar al infligir estado alterado elemental |
-| Cast on Minion Death | Lanzar con muerte de esbirro |
-| Chaos Bolt | Descarga de caos |
-| Chaotic Surge | Sobrecarga caótica |
-| Charge Regulation | Regulación de cargas |
-| Charged Slash | Corte cargado |
-| Charged Staff | Báculo cargado |
-| Chayulas Grasp | Agarre de Chayula |
-| Claw Stab | Garrazo |
-| Cloak of Darkness | Manto de oscuridad |
-| Cluster Grenade | Granada de racimo |
-| Cluster Trap | Trampa de racimo |
-| Cobra Lash | Latigazo de cobra |
-| Coiling Bolts | Descargas espiraladas |
-| Combat Frenzy | Frenesí de combate |
-| Comet | Cometa |
-| Concussive Trap | Trampa conmocionante |
-| Conductive Runes | Runas conductoras |
-| Conduit of the Stormy Seas | Conducto de mares tormentosos |
-| Consecrate | Consagrar |
-| Contagion | Contagio |
-| Contingency Plan | Plan de contingencia |
-| Covenant of Beidat | Juramento de Beidat |
-| Covenant of Ghorr | Juramento de Ghorr |
-| Covenant of KTash | Juramento de K'tash |
-| Crackling Palm | Palma electrizante |
-| Crater | Crater |
-| Cross Slash | Corte cruzado |
-| Crossbow Shot | Disparo con ballesta |
-| Crushing Earth | Tierra aplastante |
-| Cull The Weak | Acabar con el débil |
-| Curtain Call | Cierre del telón |
-| Cyclone | Ciclón |
-| Dagger Stab | Puñalada |
-| Dancing Mirages | Ilusiones danzantes |
-| Dark Effigy | Efigie oscura |
-| Dark Pact | Pacto oscuro |
-| Dart Traps | Trampa de dardos |
-| Decompose | Descomposición |
-| Defiance Banner | Estandarte de desafío |
-| Demon Form | Forma demoníaca |
-| Demon Magus | Invocar magus demonio |
-| Despair | Desesperación |
-| Detonate | Detonar |
-| Detonate Dead | Detonar muertos |
-| Detonate Living | Detonar vivos |
-| Detonating Arrow | Flecha detonadora |
-| Devour | Devorar |
-| Discipline | Disciplina |
-| Disengage | Retroceso |
-| DNT Imbued Attacks | [DNT] Imbued Attacks |
-| DNT Manaforged Invocation | [DNT] Manaforged Invocation |
-| DNT Poison Coating | [DNT] Poison Coating |
-| DNT Spiritrealm Infusions | [DNT] Spiritrealm Infusions |
-| Dominate | Dominar |
-| Dread Banner | Estandarte de pavor |
-| Dreamers Path | Camino del Soñador |
-| Duplicity | Duplicidad |
-| Earthquake | Terremoto |
-| Earthrend | Desgarro terrestre |
-| Earthshatter | Foco sísmico |
-| Echoing Strikes | Golpes resonantes |
-| Eclipse | Eclipse |
-| Electrocuting Arrow | Flecha paralizante |
-| Electrocution Trap | Trampa paralizante |
-| Elemental Conflux | Confluencia elemental |
-| Elemental Discharge | Descarga elemental |
-| Elemental Expression | Expresión elemental |
-| Elemental Invocation | Conjuración elemental |
-| Elemental Storm | Tormenta elemental |
-| Elemental Sundering | Pulso elemental |
-| Elemental Weakness | Debilidad elemental |
-| Ember Fusillade | Ráfaga de brasas |
-| Emergency Reload | Recarga de emergencia |
-| Empower Medallion | Potenciar medallón |
-| Encase in Jade | Prisión de jade |
-| Enduring Legacy | Legado duradero |
-| Enervating Nova | Nova enervadora |
-| Enfeeble | Debilitar |
-| Engage | Agresión |
-| Entangle | Enredo |
-| Escape Shot | Disparo de huida |
-| Essence Drain | Drenar esencia |
-| Eternal March | Marcha eterna |
-| Eternal Rage | Furia eterna |
-| Eternal Screams | Gritos eternos |
-| Ethereal Knives | Cuchillos etéreos |
-| Eviscerate | Eviscerar |
-| Explosive Concoction | Sustancia explosiva |
-| Explosive Grenade | Granada explosiva |
-| Explosive Shot | Disparo explosivo |
-| Explosive Spear | Lanza explosiva |
-| Explosive Transmutation | Transmutación explosiva |
-| Exsanguinate | Desangrar |
-| Eye of Winter | Ojo del invierno |
-| Ezomyte Standard | Bandera ezomita |
-| Falling Thunder | Rayo atronador |
-| Fangs of Agnar | Colmillos de Agnar |
-| Fangs of Frost | Colmillos de escarcha |
-| Feast of Flesh | Festín de carne |
-| Feral Invocation | Conjuración salvaje |
-| Ferocious Roar | Rugido feroz |
-| Fire Spell on Hit | Hechizo de fuego al impactar |
-| Fire Trap | Trampa de fuego |
-| Fireball | Bola de fuego |
-| Firebolt | Descarga de fuego |
-| Firestorm | Tormenta de fuego |
-| Flail Strike | Mangualazo |
-| Flame Breath | Aliento de llamas |
-| Flame Wall | Muro de fuego |
-| Flameblast | Explosión de llamas |
-| Flash Grenade | Granada aturdidora |
-| Flicker Strike | Golpe repentino |
-| Forge Hammer | Martillo de la forja |
-| Forge of the Molten One | Forja del Fundido |
-| Fortifying Cry | Grito fortificador |
-| Fragmentation Rounds | Saetas de fragmentación |
-| Fragments Of The Past | Fragmentos del pasado |
-| Freezing Mark | Señal congelante |
-| Freezing Salvo | Salva congelante |
-| Freezing Shards | Esquirlas heladas |
-| Freezing Trap | Trampa helada |
-| Frost Bomb | Bomba de escarcha |
-| Frost Darts | Dardos de escarcha |
-| Frost Wall | Muro de hielo |
-| Frostbolt | Descarga de escarcha |
-| Frostflame | Llamas heladas |
-| Frostflame Nova | Nova de llamas heladas |
-| Frozen Locus | Epicentro helado |
-| Fulminating Concoction | Sustancia fulminante |
-| Fungal Terrain | Terreno fúngico |
-| Furious Slam | Embate furioso |
-| Fury of the Mountain | Furia de la montaña |
-| Future-Past | Pasado futuro |
-| Galvanic Field | Campo galvánico |
-| Galvanic Rounds | Saetas galvánicas |
-| Gas Arrow | Flecha de gas |
-| Gas Grenade | Granada de gas |
-| Gathering Storm | Tormenta inminente |
-| Gemini Surge | Sobrecarga de géminis |
-| Geyser | Géiser |
-| Ghost Dance | Baile de fantasmas |
-| Glacial Bolt | Saeta glacial |
-| Glacial Cascade | Cascada glacial |
-| Glacial Lance | Lanzada glacial |
-| Gladiators Prowess | Destreza del gladiador |
-| Grim Bargain | Trato sombrío |
-| Grim Feast | Festín sombrío |
-| Grim Pillars | Pilares sombríos |
-| Guillotine | Guillotina |
-| Haemorrhage | Hemorragia |
-| Hailstorm Rounds | Saetas de granizo |
-| Hammer of the Gods | Martillo de los dioses |
-| Hand of Chayula | Mano de Chayula |
-| Harbinger of Madness | Portador de locura |
-| Heart of Ice | Corazón de hielo |
-| Herald of Ash | Heraldo de ceniza |
-| Herald of Blood | Heraldo de sangre |
-| Herald of Chayula | Heraldo de Chayula |
-| Herald of Ice | Heraldo de hielo |
-| Herald of Plague | Heraldo de plaga |
-| Herald of the Royal Queen | Heraldo de la Reina real |
-| Herald of Thunder | Heraldo de trueno |
-| Hexblast | Explosión maléfica |
-| High Velocity Rounds | Saetas de alta velocidad |
-| Hollow Focus | Concentración hueca |
-| Hollow Form | Forma hueca |
-| Hollow Resonance | Resonancia hueca |
-| Hollow Shell | Coraza hueca |
-| Holyflame Link | Vínculo de llamas sagradas |
-| Honourbound Blade | Filo honorable |
-| Ice Nova | Nova de hielo |
-| Ice Shards | Esquirlas de hielo |
-| Ice Shot | Disparo de hielo |
-| Ice Strike | Golpe de hielo |
-| Ice-Tipped Arrows | Flechas de punta helada |
-| Idle Hands | Manos ociosas |
-| Impurity | Impureza |
-| Incendiary Shot | Disparo incendiario |
-| Incinerate | Incinerar |
-| Inevitable Agony | Agonía inevitable |
-| Infernal Cry | Grito infernal |
-| Infernal Step | Paso infernal |
-| Intimidate | Intimidación |
-| Into the Breach | Hacia la fisura |
-| Iron Ward | Barrera de hierro |
-| Izaros Prototype | Prototipo de Izaro |
-| Jagged Edge | Hoja dentada |
-| Kalguuran Standard | Bandera kalgurana |
-| Karui Standard | Bandera karui |
-| Keeper of the Flame | Protector de la Llama |
-| Kelari, the Tainted Sands | Kelari, la Arena contaminada |
-| Killing Palm | Palma mortal |
-| Leap Slam | Salto con impacto |
-| Leylines | Líneas ley |
-| Liberators Chariot | Carro del Libertador |
-| Life Remnants | Remanentes de vida |
-| Lightless Stalker | Acechador oscuro |
-| Lightning Arrow | Flecha de rayo |
-| Lightning Bolt | Descarga de rayo |
-| Lightning Conduit | Conducto de rayo |
-| Lightning Spear | Lanza de rayos |
-| Lightning Warp | Teletransporte de rayo |
-| Lingering Illusion | Ilusión persistente |
-| Living Bomb | Bomba viviente |
-| Lunar Assault | Asalto lunar |
-| Lunar Blessing | Bendición lunar |
-| Mace Strike | Mazazo |
-| Magma Barrier | Barrera de magma |
-| Magnetic Salvo | Salva magnética |
-| Malice | Malicia |
-| Maligaros Extraction | Extracción de Malígaro |
-| Mana Drain | Drenaje de maná |
-| Mana Remnants | Remanentes de maná |
-| Mana Tempest | Tempestad de maná |
-| Manifest Weapon | Manifestar arma |
-| Mantra of Destruction | Mantra de destrucción |
-| Maraketh Standard | Bandera maraketh |
-| Maul | Zarpazo |
-| Meditate | Meditación |
-| Midnight Zenith | Cénit de medianoche |
-| Mirror of Refraction | Espejo de refracción |
-| Mist Raven | Cuervo brumoso |
-| Molten Blast | Explosión fundida |
-| Molten Crash | Choque fundido |
-| Molten Forge | Forja fundida |
-| Molten Shower | Lluvia fundida |
-| Moment of Vulnerability | Momento de vulnerabilidad |
-| Mortar Cannon | Cañón de mortero |
-| Mountains Wake | Rastro de la montaña |
-| Navira, the Last Mirage | Navira, la Última ilusión |
-| Nightmare | Pesadilla |
-| Null Trap | Trampa nula |
-| Oaksworn Flame | Llama del juramento del roble |
-| Oil Barrage | Aluvión de aceite |
-| Oil Grenade | Granada de aceite |
-| Orb of Storms | Orbe de tormentas |
-| Overwhelming Presence | Presencia abrumadora |
-| Pain Offering | Ofrenda de dolor |
-| Parry | Parada |
-| Perfect Squall | Borrasca perfecta |
-| Perfect Strike | Golpe perfecto |
-| Perforate | Perforación |
-| Permafrost Bolts | Saetas de escarcha permanente |
-| Pestilent Volley | Salva pestilente |
-| Phantasmal Arrow | Flecha fantasmal |
-| Pinnacle of Power | Pináculo de poder |
-| Plague Bearer | Portador de plaga |
-| Plasma Blast | Explosión de plasma |
-| Poison Trap | Trampa de veneno |
-| Poisonburst Arrow | Flecha de estallido venenoso |
-| Pounce | Acometida |
-| Power Leylines | Líneas ley poderosas |
-| Power Siphon | Robo de poder |
-| Powered by Verisium | Potenciación de verisium |
-| Primal Strikes | Golpes primitivos |
-| Profane Ritual | Ritual profano |
-| Projected Mirage | Ilusión proyectada |
-| Punch | Puñetazo |
-| Purity of Fire | Pureza de fuego |
-| Purity of Ice | Pureza de hielo |
-| Purity of Lightning | Pureza de rayo |
-| Quarterstaff Strike | Bastonazo |
-| Queens Procession | Procesión de la reina |
-| Radiance | Resplandor |
-| Raging Spirits | Espíritus encolerizados |
-| Rain of Arrows | Lluvia de flechas |
-| Rain of Blades | Lluvia de filos |
-| Rain of Steel | Lluvia de acero |
-| Raise Husk | Levantar cascarón |
-| Raise Shield | Levantar escudo |
-| Raise Zombie | Levantar zombi |
-| Rake | Tajo |
-| Rampage | Descontrol |
-| Rapid Assault | Asalto rápido |
-| Rapid Shot | Disparo rápido |
-| Ravenous Swarm | Enjambre voraz |
-| Reap | Siega |
-| Reapers Invocation | Conjuración de la parca |
-| Refutation | Refutación |
-| Release Toxins | Liberar toxinas |
-| Remnants of Kalguur | Remanentes de Kalguur |
-| Rend | Desgarrar |
-| Rending Dash | Finta desgarradora |
-| Requiem | Requiem |
-| Resonating Shield | Escudo resonante |
-| Rhoa Mount | Montura de rhoa |
-| Righteous Descent | Descenso justiciero |
-| Rite of Restoration | Rito de restauración |
-| Ritual Sacrifice | Sacrificio ritual |
-| Rolling Magma | Bola de magma |
-| Rolling Slam | Embate rodante |
-| Runic Reprieve | Alivio rúnico |
-| Runic Tempering | Templanza rúnica |
-| Ruzhan, the Blazing Sword | Ruzhan, la Espada ardiente |
-| Sacrifice | Sacrificio |
-| Sand Blink | Parpadeo de arena |
-| Sand of the Dunes | Arena de las dunas |
-| Sand Scour | Erosión por arena |
-| Sandblast | Explosión de arena |
-| Sanguine Revelry | Fiesta sanguina |
-| Savage Fury | Furia salvaje |
-| Scapegoat | Chivo expiatorio |
-| Scavenged Plating | Placas saqueadas |
-| Scrap Collector | Recolección de chatarra |
-| Seething Metal | Metal hirviente |
-| Seismic Cry | Grito sísmico |
-| Self Sacrifice | Autosacrificio |
-| Serpent Bearer | Portador de la serpiente |
-| Shadow Assault | Asalto sombrío |
-| Shadow Extraction | Extracción de sombras |
-| Shadow Illusion | Ilusión de sombras |
-| Shadowstep | Paso sombrío |
-| Shard of Winter | Fragmento de invierno |
-| Shard Scavenger | Recolector de esquirlas |
-| Shattering Concoction | Sustancia fragmentadora |
-| Shattering Palm | Palma fragmentadora |
-| Shattering Spite | Rencor fragmentador |
-| Shield Charge | Carga con escudo |
-| Shield Wall | Muro protector |
-| Shock and Awe | Electrocución y pavor |
-| Shockburst Shards | Esquirlas de estallido eléctrico |
-| Shockchain Arrow | Flecha de cadena electrocutante |
-| Shockwave Totem | Tótem de onda sísmica |
-| Shrapnel Trap | Trampa de metralla |
-| Shred | Despedazar |
-| Shroud | Ocultación |
-| Siege Ballista | Balista de asedio |
-| Siege Cascade | Cascada de asedio |
-| Siege of Sands | Asedio de arena |
-| Sigil of Power | Runa de poder |
-| Siphon Elements | Drenaje de elementos |
-| Siphoning Strike | Golpe de sustracción |
-| Sirens Scales | Escalas de sirena |
-| Skeletal Arsonist | Pirómano esqueleto |
-| Skeletal Brute | Bruto esqueleto |
-| Skeletal Cleric | Clérigo esqueleto |
-| Skeletal Frost Mage | Mago de escarcha esqueleto |
-| Skeletal Reaver | Desgarrador esqueleto |
-| Skeletal Sniper | Tirador esqueleto |
-| Skeletal Storm Mage | Mago de tormentas esqueleto |
-| Skeletal Warrior | Guerrero esqueleto |
-| Skewer | Ensartar |
-| Skyfall | Caída del cielo |
-| Slicing Winds | Vientos cortantes |
-| Snap | Ruptura |
-| Snipe | Disparo certero |
-| Snipers Mark | Señal del tirador |
-| Soaring Midnight | Vuelo de medianoche |
-| Solar Orb | Orbe solar |
-| Sorcery Ward | Barrera mágica |
-| Soul Extraction | Extracción de almas |
-| Soul Offering | Ofrenda de almas |
-| Soulrend | Desgarrador de almas |
-| Spark | Chispa |
-| Spear of Solaris | Lanza de Solaris |
-| Spear Stab | Lanzazo |
-| Spear Throw | Lanzamiento de lanza |
-| Spearfield | Campo de lanzas |
-| Spell Totem | Tótem de hechizos |
-| Spellslinger | Lanzahechizos |
-| Spiral Volley | Salva espiralada |
-| Spiralling Conspiracy | Cuervos amenazantes |
-| Spirit of Ngamahu | Espíritu de Ngamahu |
-| Spirit Vessel | Recipiente de espíritu |
-| Spirits of Solerai | Espíritus de Solerai |
-| Stampede | Estampida |
-| Starborn Onslaught | Fervor estelar |
-| Stone Ward | Barrera de piedra |
-| Storm Caster | Conjurador de tormenta |
-| Storm Lance | Lanzada de tormentas |
-| Storm Wave | Ola de tormenta |
-| Stormblast Bolts | Saetas de tormenta explosiva |
-| Stormcaller Arrow | Flecha invocadora de tormentas |
-| Summon Infernal Hound | Invocar sabueso infernal |
-| Summon Squire | Invocar escudero |
-| Sunder | Fisurar |
-| Supercharged Slam | Embate sobrecargado |
-| Supporting Fire | Fuego de apoyo |
-| Suspend in Time | Suspensión temporal |
-| Sword Slash | Espadazo |
-| Tame Beast | Domar bestia |
-| Tasalios Charge | Carga de Tasalio |
-| Tear Through Reality | Grieta en la realidad |
-| Temper Weapon | Templar arma |
-| Tempest Bell | Campana de tempestad |
-| Tempest Flurry | Arrebato de tempestad |
-| Tempest of the Snowy Peaks | Tempestad de las cimas heladas |
-| Temporal Chains | Cadenas temporales |
-| Temporal Rift | Grieta temporal |
-| The Stars Answer | Las estrellas responden |
-| Thrashing Vines | Enredaderas destructoras |
-| Thundergods Wrath | Cólera del Dios del trueno |
-| Thunderous Impact | Choque atronador |
-| Thunderous Leap | Salto atronador |
-| Thunderstorm | Tormenta atronadora |
-| Time Freeze | Congelación temporal |
-| Time of Need | Momento de necesidad |
-| Time Snap | Ruptura temporal |
-| Tornado | Tornado |
-| Tornado Shot | Disparo de tornado |
-| Toxic Domain | Dominio tóxico |
-| Toxic Growth | Crecimiento tóxico |
-| Trail of Caltrops | Rastro de abrojos |
-| Transience | Fugacidad |
-| Trinity | Trinidad |
-| Triskelion Cascade | Cascada trisqueliana |
-| Twister | Torbellino |
-| Unbound Avatar | Avatar desatado |
-| Unearth | Exhumar |
-| Unleash | Descarga |
-| Untether | Semilla explosiva |
-| Vaal Standard | Bandera vaal |
-| Valakos Charge | Carga de Valako |
-| Vaulting Impact | Embate impetuoso |
-| Verisium Manifestations | Manifestaciones de verisium |
-| Vine Arrow | Flecha de enredaderas |
-| Viper Strike | Golpe de víbora |
-| Vipers Bite | Mordida de la víbora |
-| Virtuous Barrier | Barrera virtuosa |
-| Void Illusion | Ilusión de vacío |
-| Volatile Dead | Muertos volátiles |
-| Volcanic Fissure | Fisura volcánica |
-| Volcano | Volcán |
-| Voltaic Barrier | Barrera voltaica |
-| Voltaic Grenade | Granada voltaica |
-| Voltaic Mark | Señal voltaica |
-| Vulnerability | Vulnerabilidad |
-| Walking Calamity | Calamidad andante |
-| War Banner | Estandarte de guerra |
-| Wardbound Minions | Esbirros de barrera |
-| Warmth | Calidez |
-| Wave of Frost | Ola de escarcha |
-| Weavers Trap | Trampa del tejedor |
-| Werewolf Pack | Manada de hombres lobo |
-| Whirling Blades | Filos giratorios |
-| Whirling Slash | Corte giratorio |
-| Whirlwind Lance | Lanzada de remolino |
-| Whispers of the Damned | Susurros de los condenados |
-| Wildwoods Gifts | Dones del bosque |
-| Wind Blast | Golpe de viento |
-| Wind Dancer | Bailarín del viento |
-| Wind Serpents Fury | Furia de la serpiente del viento |
-| Wing Blast | Explosión alada |
-| Wither | Marchitar |
-| Withering Presence | Presencia marchitante |
-| Wolf Pack | Manada de lobos |
-| Worldcutter | Cortamundos |
-
-## Gemas de asistencia (706)
-
-| Inglés | Español |
-|---|---|
-| Abiding Hex | Maleficio duradero |
-| Abundant Remnants I | Remanentes abundantes I |
-| Abundant Remnants II | Remanentes abundantes II |
-| Acrimony | Acritud |
-| Acute Affliction | Aflicción aguda |
-| Adhesive Grenades I | Granadas adhesivas I |
-| Adhesive Grenades II | Granadas adhesivas II |
-| Adhesive Grenades III | Granadas adhesivas III |
-| Admixture | Mixtura |
-| Advancing Storm | Tormenta inminente |
-| Aftershock I | Réplica I |
-| Aftershock II | Réplica II |
-| Aftershock III | Réplica III |
-| Ahns Citadel | Ciudadela de Ahn |
-| Ahuanas Aid | Auxilio de Ahuana |
-| Ailiths Chimes | Campanas de Ailith |
-| Alignment I | Alineación I |
-| Alignment II | Alineación II |
-| Alignment III | Alineación III |
-| Amanamus Tithe | Diezmo de Amanamu |
-| Ambrosia I | Ambrosia I |
-| Ambrosia II | Ambrosia II |
-| Ammo Conservation I | Conservación de munición I |
-| Ammo Conservation II | Conservación de munición II |
-| Amplification | Amplificación |
-| Ancestral Advantage | Ventaja ancestral |
-| Ancestral Aid | Apoyo ancestral |
-| Ancestral Call I | Llamado ancestral I |
-| Ancestral Call II | Llamado ancestral II |
-| Ancestral Crescendo | Crescendo ancestral |
-| Ancestral Inferno | Infierno ancestral |
-| Arakaalis Lust | Lujuria de Arakaali |
-| Arbiters Ignition | Ignición del árbitro |
-| Arbiters Reach | Alcance del árbitro |
-| Arcane Surge | Sobrecarga arcana |
-| Arjuns Medal | Medalla de Arjun |
-| Armour Break | Rotura de armadura |
-| Armour Break II | Rotura de armadura II |
-| Armour Break III | Rotura de armadura III |
-| Armour Demolisher I | Demolición de armadura I |
-| Armour Demolisher II | Demolición de armadura II |
-| Armour Explosion | Explosión de armadura |
-| Armour Implosion | Implosión de armadura |
-| Arms Length | Poner distancia |
-| Astral Projection | Proyección astral |
-| Ataluis Bloodletting | Sangría de Atalui |
-| Atmospheric Mana | Maná atmosférico |
-| Atziris Allure | Atracción de Atziri |
-| Atziris Call | Llamada de Atziri |
-| Atziris Communion | Comunión de Atziri |
-| Atziris Impatience | Impaciencia de Atziri |
-| Auto Reload | Autorrecarga |
-| Avowed Inexorable Critical | Crítico inexorable declarado |
-| Ballistics | Balística |
-| Barbs I | Púas I |
-| Barbs II | Púas II |
-| Barbs III | Púas III |
-| Battershout | Grito vapuleador |
-| Beguiling Shades | Sombras cautivantes |
-| Behead I | Decapitación I |
-| Behead II | Decapitación II |
-| Bhatairs Vengeance | La venganza de Bhatair |
-| Bidding I | Comando I |
-| Bidding II | Comando II |
-| Biting Frost I | Escarcha cortante I |
-| Biting Frost II | Escarcha cortante II |
-| Blade Eruption | Erupción de filos |
-| Blazing Critical | Criticidad abrasadora |
-| Bleed I | Sangrado I |
-| Bleed II | Sangrado II |
-| Bleed III | Sangrado III |
-| Bleed IV | Sangrado IV |
-| Blinding Potency | Potencia cegadora |
-| Blindside | Punto ciego |
-| Blood Reave | Saqueo sangriento |
-| Bloodlust | Sed de sangre |
-| Bloodthirst | Sed de sangre |
-| Boundless Energy I | Energía ilimitada I |
-| Boundless Energy II | Energía ilimitada II |
-| Bounty | Botín |
-| Bounty II | Botín II |
-| Brambleslam | Embate de matorral |
-| Branching Fissures I | Fisuras ramificadoras I |
-| Branching Fissures II | Fisuras ramificadoras II |
-| Breachlords Amalgam | Amalgama del Señor de la fisura |
-| Breachlords Rift | Grieta del Señor de la fisura |
-| Break Endurance | Quebrar aguante |
-| Break Posture | Romper postura |
-| Breaking Pin | Retención destructora |
-| Brink I | Brío I |
-| Brink II | Brío II |
-| Brittle Armour | Armadura frágil |
-| Brutality I | Brutalidad I |
-| Brutality II | Brutalidad II |
-| Brutus Brain | El Cerebro de Brutus |
-| Burgeon I | Florecimiento I |
-| Burgeon II | Florecimiento II |
-| Burning Inscription | Inscripción ardiente |
-| Burst Nova | Nova explosiva |
-| Bursting Plague | Plaga pustulosa |
-| Cadence | Cadencia |
-| Calculated Traps | Trampas calculadas |
-| Caltrops | Abrojos |
-| Cannibalism I | Canibalismo I |
-| Cannibalism II | Canibalismo I |
-| Catalysing Elements | Elementos catalizadores |
-| Catharsis | Catarsis |
-| Cathas Brilliance | Genio de Catha |
-| Chain I | Encadenamiento I |
-| Chain II | Encadenamiento II |
-| Chain III | Encadenamiento III |
-| Chain Reaction | Reacción en cadena |
-| Chance to Freeze | Probabilidad de congelar |
-| Chaos Attunement | Adaptación al caos |
-| Chaos Mastery | Maestría de caos |
-| Chaotic Freeze | Congelamiento caótico |
-| Charge Inhibitor | Inhibidor de cargas |
-| Charge Profusion I | Profusión de cargas I |
-| Charge Profusion II | Profusión de cargas II |
-| Charged Mark | Señal cargada |
-| Charged Shots I | Disparos cargados I |
-| Charged Shots II | Disparos cargados II |
-| Charged Sparks | Chispas cargadas |
-| Charm Bounty | Botín encantador |
-| Cirels Cultivation | Cultivo de Cirel |
-| Clarity I | Claridad I |
-| Clarity II | Claridad II |
-| Clash | Choque |
-| Cleaving Stance | Postura hendidora |
-| Close Combat I | Combate cercano I |
-| Close Combat II | Combate cercano II |
-| Cloud Of Vipers | Mata de víboras |
-| Cold Attunement | Adaptación al hielo |
-| Cold Exposure | Exposición al hielo |
-| Cold Inhibitor | Inhibidor de hielo |
-| Cold Mastery | Maestría de hielo |
-| Combo Finisher I | Finalizador de combo I |
-| Combo Finisher II | Finalizador de combo II |
-| Combustion | Combustion |
-| Commandment | Mandamiento |
-| Commiserate | Compadecimiento |
-| Compound Fracture | Fractura compuesta |
-| Compressed Duration I | Duración reducida I |
-| Compressed Duration II | Duración reducida II |
-| Conceal | Ocultamiento |
-| Concentrated Area | Área concentrada |
-| Concoct I | Elaboración de sustancias I |
-| Concoct II | Elaboración de sustancias II |
-| Concussive Runes | Runas contusivas |
-| Concussive Spells | Hechizos conmocionantes |
-| Considered Casting | Lanzamiento calculado |
-| Controlled Destruction | Destrucción controlada |
-| Controlled Hazard | Peligro controlado |
-| Cool Headed | Sangre fría |
-| Cooldown Recovery I | Recuperación de enfriamiento I |
-| Cooldown Recovery II | Recuperación de enfriamiento II |
-| Corpse Conservation | Conservación de cadáveres |
-| Corrosion | Corrosion |
-| Corrupting Cry I | Grito corruptor I |
-| Corrupting Cry II | Grito corruptor II |
-| Coursing Current | Flujo de corriente |
-| Crackling Barrier | Barrera electrificada |
-| Crazed Minions | Esbirros enloquecidos |
-| Creeping Chill | Escalofrío |
-| Crescendo I | Crescendo I |
-| Crescendo II | Crescendo II |
-| Crystalline Shards | Esquirlas cristalinas |
-| Culling Strike I | Golpe de gracia I |
-| Culling Strike II | Golpe de gracia II |
-| Culmination I | Culminación I |
-| Culmination II | Culminación II |
-| Cursed Ground | Suelo maldito |
-| Danse Macabre | Danza macabra |
-| Daressos Passion | Pasión de Daresso |
-| Dark Torture | Tortura oscura |
-| Darktongues Reproach | Reproche de la Lengua negra |
-| Dauntless | Intrépido |
-| Daze | Desorientación |
-| Dazing Cry | Grito desorientador |
-| Dazzle | Encandilamiento |
-| Deadly Herald | Heraldo mortal |
-| Deadly Poison I | Veneno mortífero I |
-| Deadly Poison II | Veneno mortífero II |
-| Deadly Resolve | Resolución letal |
-| Deatheater | Necrofagia |
-| Deathmarch | Marcha mortal |
-| Decay | Decaimiento |
-| Decaying Hex | Maleficio de decaimiento |
-| Deep Cuts I | Cortes profundos I |
-| Deep Cuts II | Cortes profundos II |
-| Defy I | Desafío I |
-| Defy II | Desafío II |
-| Delayed Gratification | Gratificación demorada |
-| Delayed Reaction | Reacción tardía |
-| Deliberation | Deliberación |
-| Derange | Enloquecer |
-| Desperation | Desesperación |
-| Devastate | Devastar |
-| Diallas Desire | Deseo de Dialla |
-| Direstrike I | Golpe desesperado I |
-| Direstrike II | Golpe desesperado II |
-| Dismember I | Desmembrar I |
-| Dismember II | Desmembrar II |
-| DNT Arbiters Calling | [DNT] Arbiters Calling |
-| DNT Greybeards Fuse | [DNT] Greybeard's Fuse |
-| DNT Mhachas Guidance | [DNT] Mhacha's Guidance |
-| DNT Tangmazu Lineage | [DNT] Tangmazu Lineage |
-| DNT Tekarus Snare | [DNT] Tekaru's Snare |
-| DNT Voranas Touch | [DNT] Vorana's Touch |
-| DNT Wendigos Pareidolia | [DNT] Wendigo's Pareidolia |
-| DNT-UNUSED From the Grave | [DNT-UNUSED] From the Grave |
-| DNT-UNUSED Iron Grip | [DNT-UNUSED] Iron Grip |
-| DNT-UNUSED Iron Will | [DNT-UNUSED] Iron Will |
-| DNT-UNUSED Spectral Palm | [DNT-UNUSED] Spectral Palm |
-| DNT-UNUSED Spiral Projectiles I | [DNT-UNUSED] Spiral Projectiles I |
-| DNT-UNUSED Stone Slam Aegis | [DNT-UNUSED] Stone Slam Aegis |
-| DNT-UNUSED Timerot | [DNT-UNUSED] Timerot |
-| DNT-UNUSED Titanic Arrows | [DNT-UNUSED] Titanic Arrows |
-| DNT-UNUSED Totemic Aegis | [DNT-UNUSED] Totemic Aegis |
-| DNT-UNUSED Wendigos Authority | [DNT-UNUSED] Wendigos Authority |
-| Doedres Undoing | Destrucción de Doedre |
-| Dominus Grasp | Control de Dóminus |
-| Double Barrel I | Cañón doble I |
-| Double Barrel II | Cañón doble II |
-| Double Barrel III | Cañón doble III |
-| Drain Ailments | Drenaje de estados alterados |
-| Dreamers Knell | Proclama del Soñador |
-| Durability I | Durabilidad I |
-| Durability II | Durabilidad II |
-| Echoing Cry | Grito resonante |
-| Efficiency I | Eficiencia I |
-| Efficiency II | Eficiencia II |
-| Einhars Beastrite | Rito bestial de Einhar |
-| Electrocute | Paralizar |
-| Electromagnetism | Electromagnetismo |
-| Elemental Armament I | Armamento elemental I |
-| Elemental Armament II | Armamento elemental II |
-| Elemental Army | Ejército elemental |
-| Elemental Confluence | Confluencia elemental |
-| Elemental Focus | Concentración elemental |
-| Elemental Penetration | Penetración elemental |
-| Embitter | Amargar |
-| Encroaching Ground | Suelo expansivo |
-| Enduring Impact I | Impacto duradero I |
-| Enduring Impact II | Impacto duradero II |
-| Energy Barrier | Barrera de energía |
-| Energy Capacitor | Condensador de energía |
-| Energy Retention | Retención de energía |
-| Enervation | Enervación |
-| Enraged Warcry I | Grito de guerra enfurecido I |
-| Enraged Warcry II | Grito de guerra enfurecido II |
-| Eonyrs Thunder | Trueno de Eonyr |
-| Eroding Sands | Arena erosionadora |
-| Escalating Poison | Veneno intensificado |
-| Escalating Totems | Tótems intensificadores |
-| Eshs Prowess | Destreza de Esh |
-| Eshs Radiance | Resplandor de Esh |
-| Essence Harvest | Extracción de esencia |
-| Eternal Flame I | Llama eterna I |
-| Eternal Flame II | Llama eterna II |
-| Eternal Mark | Señal eterna |
-| Excise | Extirpación |
-| Excision | Escisión |
-| Excoriate | Excoriación |
-| Execrate | Execrar |
-| Execute I | Ejecutar I |
-| Execute II | Ejecutar II |
-| Execute III | Ejecutar III |
-| Expand | Expansión |
-| Expanse | Extensión |
-| Exploit Weakness | Explotar debilidad |
-| Explosive Retreat | Retirada explosiva |
-| Exposing Cry | Grito de exposición |
-| Extraction | Extracción |
-| Fan The Flames I | Avivar las llamas I |
-| Fan The Flames II | Avivar las llamas II |
-| Feeding Frenzy I | Frenesí voraz I |
-| Feeding Frenzy II | Frenesí voraz II |
-| Ferocity | Ferocidad |
-| Fiery Death | Muerte ardiente |
-| Find Weakness | Encontrar debilidad |
-| Fire Attunement | Adaptación al fuego |
-| Fire Exposure | Exposición al fuego |
-| Fire Inhibitor | Inhibidor de fuego |
-| Fire Mastery | Maestría de fuego |
-| Fire Penetration II | Penetración de fuego II |
-| Fist Of Kalguur | Puño de Kalguur |
-| Fist of War I | Puño de guerra I |
-| Fist of War II | Puño de guerra II |
-| Fist of War III | Puño de guerra III |
-| Flame Pillar | Pilar de fuego |
-| Flow | Flujo |
-| Fluke | Casualidad |
-| Focused Curse | Maldición concentrada |
-| Font of Anger | Fuente de ira |
-| Font of Blood | Fuente de sangre |
-| Font of Mana | Fuente de maná |
-| Font of Rage | Fuente de furia |
-| Fork | Bifurcar |
-| Fortress I | Fortaleza I |
-| Fortress II | Fortaleza II |
-| Frantic Rapid Attacks | Ataques rápidos frenéticos |
-| Freeze | Congelamiento |
-| Frenzied Riposte | Respuesta frenética |
-| Frenzied Slicing | Corte frenético |
-| Fresh Clip | Peine recargado |
-| From the Icy Brink | Desde el umbral helado |
-| Frost Nexus | Núcleo de escarcha |
-| Frostfire | Fuego helado |
-| Frozen Spite | Rencor helado |
-| Frozen Vortex | Vórtice congelado |
-| Fusillade | Ráfaga |
-| Galvanising Blades I | Filos galvanizados I |
-| Galvanising Blades II | Filos galvanizados II |
-| Gambleshot | Disparo de azar |
-| Garukhans Resolve | Resolución de Garukhan |
-| Glacier | Glaciar |
-| Glorious Carnage | Matanza gloriosa |
-| Gorge | Atracón |
-| Gouge | Destrozar |
-| Greatwolfs Bane | Perdición del Gran Lobo |
-| Greatwood II | Madera superior II |
-| Grounding Rod | Vara de descarga |
-| Growing Storm | Tormenta expansiva |
-| Guatelitzis Ablation | Ablación de Guatelitzi |
-| Haemocrystals | Hemocristales |
-| Hardy Totems I | Tótems resistentes I |
-| Hardy Totems II | Tótems resistentes II |
-| Harmonic Remnants I | Remanentes armónicos I |
-| Harmonic Remnants II | Remanentes armónicos II |
-| Hayoxis Fulmination | Fulminación de Hayoxi |
-| Healing Runes | Runas curativas |
-| Heavy Projectiles I | Proyectiles pesados I |
-| Heavy Projectiles II | Proyectiles pesados II |
-| Heavy Swing | Giro pesado |
-| Heft | Peso |
-| Heightened Accuracy I | Precisión mejorada I |
-| Heightened Accuracy II | Precisión mejorada II |
-| Heightened Charges | Cargas potenciadas |
-| Heightened Curse | Maldición mejorada |
-| Helbryms Hide | Piel de Helbrym |
+| Ahn's Citadel | Ciudadela de Ahn |
+| Ailith's Chimes | Campanas de Ailith |
+| Amanamu's Tithe | Diezmo de Amanamu |
+| Arakaali's Lust | Lujuria de Arakaali |
+| Arbiter's Ignition | Ignición del árbitro |
+| Arbiter's Reach | Alcance del árbitro |
+| Arjun's Medal | Medalla de Arjun |
+| Atalui's Bloodletting | Sangría de Atalui |
+| Atziri's Allure | Atracción de Atziri |
+| Atziri's Call | Llamada de Atziri |
+| Atziri's Communion | Comunión de Atziri |
+| Atziri's Impatience | Impaciencia de Atziri |
+| Bhatair's Vengeance | La venganza de Bhatair |
+| Breachlord's Amalgam | Amalgama del Señor de la fisura |
+| Breachlord's Rift | Grieta del Señor de la fisura |
+| Brutus' Brain | El Cerebro de Brutus |
+| Catha's Brilliance | Genio de Catha |
+| Cirel's Cultivation | Cultivo de Cirel |
+| Daresso's Passion | Pasión de Daresso |
+| Darktongue's Reproach | Reproche de la Lengua negra |
+| Dialla's Desire | Deseo de Dialla |
+| Doedre's Undoing | Destrucción de Doedre |
+| Dominus' Grasp | Control de Dóminus |
+| Dreamer's Knell | Proclama del Soñador |
+| Einhar's Beastrite | Rito bestial de Einhar |
+| Eonyr's Thunder | Trueno de Eonyr |
+| Esh's Prowess | Destreza de Esh |
+| Esh's Radiance | Resplandor de Esh |
+| Garukhan's Resolve | Resolución de Garukhan |
+| Greatwolf's Bane | Perdición del Gran Lobo |
+| Guatelitzi's Ablation | Ablación de Guatelitzi |
+| Hayoxi's Fulmination | Fulminación de Hayoxi |
+| Helbrym's Hide | Piel de Helbrym |
 | Her Declaration | Su declaración |
-| Herbalism I | Herbología I |
-| Herbalism II | Herbología II |
-| Hex Bloom | Proliferación maléfica |
-| Hinder | Entumecer |
-| Hit and Run | Ataque y retirada |
-| Hobble | Cojera |
-| Holy Descent | Descenso sagrado |
-| Hourglass | Reloj de arena |
-| Hulking Minions | Esbirros descomunales |
-| Hyrris Draw | Tensión de Hyrri |
-| Ice Bite I | Mordida de hielo I |
-| Ice Bite II | Mordida de hielo II |
-| Icicle | Carámbano |
-| Ignite I | Quemadura I |
-| Ignite II | Quemadura II |
-| Ignite III | Quemadura III |
-| Imminent Doom | Perdición inminente |
-| Immolate | Inmolar |
-| Impact Shockwave | Onda expansiva impactante |
-| Impale | Empalar |
-| Impaling Blade I | Filo empalador I |
-| Impaling Blade II | Filo empalador II |
-| Impaling Blade III | Filo empalador III |
-| Incision | Incision |
-| Inexorable Critical | Crítico inexorable |
-| Infernal Empowerment | Potenciación infernal |
-| Infernal Legion I | Legión infernal I |
-| Infernal Legion II | Legión infernal II |
-| Infernal Legion III | Legión infernal III |
-| Inferno | Infierno |
-| Infusion | Infusion |
-| Infusion Inhibitor | Inhibidor de infusiones |
-| Inner Rage | Furia interna |
-| Innervate | Irrigar |
-| Innocences Ambition | Ambición de Inocencia |
-| Intense Agony | Agonía intensa |
-| Invocation | Conjuración |
-| Ixchels Torment | Tormento de Ixchel |
-| Jagged Ground | Suelo irregular |
-| Kalisas Crescendo | Crescendo de Kalisa |
-| Kaoms Madness | Locura de Kaom |
-| Khatals Rejuvenation | Rejuvenecimiento de Khatal |
-| Knockback | Empuje |
-| Kulemaks Dominion | Dominio de Kulemak |
-| Kurgals Leash | Control de Kurgal |
-| Last Gasp | Último aliento |
-| Lasting Ground | Suelo duradero |
-| Lasting Shock | Electrocución duradera |
-| Leverage | Ventaja |
-| Life Bounty | Premio de vida |
-| Life Drain | Drenaje de vida |
-| Life Leech I | Absorción de vida I |
-| Life Leech II | Absorción de vida II |
-| Life Leech III | Absorción de vida III |
-| Lifetap | Transfusión de vida |
-| Lightning Attunement | Adaptación al rayo |
-| Lightning Exposure | Exposición al rayo |
-| Lightning Inhibitor | Inhibidor de rayo |
-| Lightning Mastery | Maestría de rayo |
-| Living Lightning I | Rayo viviente I |
-| Living Lightning II | Rayo viviente II |
-| Long Fuse I | Mecha larga I |
-| Long Fuse II | Mecha larga II |
-| Longshot I | Tiro largo I |
-| Longshot II | Tiro largo II |
-| Loyalty | Lealtad |
-| Lunar Bombardment | Bombardeo lunar |
-| Lundaras Gale | Vendaval de Lundara |
-| Magnetic Remnants | Remanentes magnéticos |
-| Magnified Area I | Área magnificada I |
-| Magnified Area II | Área magnificada II |
-| Maim | Lisiar |
-| Malady | Padecimiento |
-| Malignant Growth | Crecimiento maligno |
-| Mana Bounty | Premio de maná |
-| Mana Burst | Estallido de maná |
-| Mana Flare | Destello de maná |
-| Mana Leech | Absorción de maná |
-| Mark for Death I | Señal de muerte I |
-| Mark for Death II | Señal de muerte II |
-| Mark of Siphoning I | Señal de absorción I |
-| Mark of Siphoning II | Señal de absorción II |
-| Masters Will | Voluntad del maestro |
-| Measured Ammo Conservation | Conservación de munición medida |
-| Meat Shield I | Escudo de carne I |
-| Meat Shield II | Escudo de carne II |
-| Medveds Felling | Caída de Medved |
-| Meginords Pride | Orgullo de Meginord |
-| Minion Instability | Inestabilidad de esbirros |
-| Minion Mastery | Maestría de esbirros |
-| Minion Pact I | Pacto de esbirros I |
-| Minion Pact II | Pacto de esbirros II |
-| Minion Splash I | Daño colateral de esbirros I |
-| Minion Splash II | Daño colateral de esbirros II |
-| Mobility | Movilidad |
-| Morganas Tempest | Tempestad de Morgana |
-| Mórrigans Insight | Percepción de Mórrigan |
-| Multishot I | Disparo múltiple I |
-| Multishot II | Disparo múltiple II |
-| Multitrap | Trampa múltiple |
-| Murderous Intent | Intención asesina |
-| Muster | Congregación |
-| Mysticism I | Misticismo I |
-| Mysticism II | Misticismo II |
-| Nadir | Nadir |
-| Neural Overload | Sobrecarga neural |
-| Ngamahus Fire | Fuego de Ngamahu |
-| Nimble Reload | Recarga veloz |
-| Nova Projectiles | Proyectiles de nova |
-| Oisíns Oath | Juramento de Oisín |
-| Olroths Conviction | Convicción de Olroth |
-| Olroths Hubris | Arrogancia de Olroth |
-| Open Wound | Herida abierta |
-| Open Wound II | Herida abierta II |
-| Opening Move | Apertura |
-| Outmaneuver | Aventajar |
-| Overabundance I | Sobreabundancia I |
-| Overabundance II | Sobreabundancia II |
-| Overabundance III | Sobreabundancia III |
-| Overamplification | Amplificación excesiva |
-| Overchannel | Sobrecanalización |
-| Overextend | Prolongación |
-| Overpowering Fury | Furia dominante |
-| Overreach | Extensión excesiva |
-| Paquates Pact | Pacto de Paquate |
-| Payload | Carga |
-| Perfected Endurance | Aguante perfeccionado |
-| Perfection | Perfección |
-| Perpetual Charge | Carga perpetua |
-| Persistent Ground I | Suelo persistente I |
-| Persistent Ground II | Suelo persistente II |
-| Persistent Ground III | Suelo persistente III |
-| Pervasive Profanity | Obscenidad penetrante |
-| Phasing | Traspasar |
-| Physical Mastery | Maestría física |
-| Pierce I | Perforar I |
-| Pierce II | Perforar II |
-| Pierce III | Perforar III |
-| Pin | Retención |
-| Pin II | Retención II |
-| Pin III | Retención III |
-| Pinned | Retenido |
-| Pinpoint Critical | Detectar punto crítico |
-| Planned Fuse | Detonación planificada |
-| Poison I | Veneno I |
-| Poison II | Veneno II |
-| Poison III | Veneno III |
-| Poison Spores | Esporas venenosas |
-| Polar Sparks | Chispas polares |
-| Potent Exposure | Exposición potente |
-| Potential | Potencial |
-| Practical Magic | Magia práctica |
-| Practical Magic II | Magia práctica II |
-| Practiced Combo | Combo practicado |
-| Precision I | Exactitud I |
-| Precision II | Exactitud II |
-| Premeditation | Premeditación |
-| Profanity | Obscenidad |
-| Projectile Acceleration | Aceleración de proyectiles |
-| Prolonged Duration I | Duración prolongada I |
-| Prolonged Duration II | Duración prolongada II |
-| Prolonged Duration III | Duración prolongada III |
-| Prolonged Electrocution | Parálisis prolongada |
+| Hyrri's Draw | Tensión de Hyrri |
+| Innocence's Ambition | Ambición de Inocencia |
+| Ixchel's Torment | Tormento de Ixchel |
+| Kalisa's Crescendo | Crescendo de Kalisa |
+| Kaom's Madness | Locura de Kaom |
+| Khatal's Rejuvenation | Rejuvenecimiento de Khatal |
+| Kulemak's Dominion | Dominio de Kulemak |
+| Kurgal's Leash | Control de Kurgal |
+| Lundara's Gale | Vendaval de Lundara |
+| Medved's Felling | Caída de Medved |
+| Meginord's Pride | Orgullo de Meginord |
+| Morgana's Tempest | Tempestad de Morgana |
+| Mórrigan's Insight | Percepción de Mórrigan |
+| Ngamahu's Fire | Fuego de Ngamahu |
+| Oisín's Oath | Juramento de Oisín |
+| Olroth's Conviction | Convicción de Olroth |
+| Olroth's Hubris | Arrogancia de Olroth |
+| Paquate's Pact | Pacto de Paquate |
 | Prototype Seventeen | Prototipo diecisiete |
-| Punch Through | Golpe contundente |
-| Puppet Master I | Titiritero I |
-| Puppet Master II | Titiritero II |
-| Pure Brutality | Brutalidad pura |
-| Pursuit I | Persecución I |
-| Pursuit II | Persecución II |
-| Pursuit III | Persecución III |
-| Quench | Extinción |
-| Quill Burst | Estallido de espinas |
-| Rage I | Furia I |
-| Rage II | Furia II |
-| Rage III | Furia III |
-| Rageforged I | Forjado con furia I |
-| Rageforged II | Forjado con furia II |
-| Raging Cry | Grito enfurecedor |
-| Rakiatas Flow | Flujo de Rakiata |
-| Rally | Incitación |
-| Rapid Attacks I | Ataques rápidos I |
-| Rapid Attacks II | Ataques rápidos II |
-| Rapid Casting I | Lanzamiento rápido I |
-| Rapid Casting II | Lanzamiento rápido II |
-| Rapid Clip | Peine rápido |
-| Rathas Assault | Ataque de Ratha |
-| Rearm I | Rearmar I |
-| Rearm II | Rearmar II |
-| Refraction I | Refracción I |
-| Refraction II | Refracción II |
-| Reinforced Totems I | Tótems reforzados I |
-| Reinforced Totems II | Tótems reforzados II |
-| Relentless Rage | Furia imparable |
-| Relentless Stun | Aturdimiento incesante |
-| Remnant Potency | Potencia de remanentes |
-| Remnant Potency III | Potencia de remanentes III |
-| Remnant Resonance | Resonancia de remanentes |
-| Rending Apex | Alfa desgarrador |
-| Reprieve | Alivio |
-| Resilient Shades I | Sombras resilientes I |
-| Resilient Shades II | Sombras resilientes II |
-| Retaliate I | Represalia I |
-| Retaliate II | Represalia II |
-| Retreat I | Retirada I |
-| Retreat II | Retirada II |
-| Retreat III | Retirada III |
-| Reverberate | Reverberación |
-| Ricochet I | Rebote I |
-| Ricochet II | Rebote II |
-| Ricochet III | Rebote III |
-| Rigwalds Ferocity | Ferocidad de Rigwald |
-| Rime | Helada |
-| Rip | Rasguño |
-| Rising Tempest | Tempestad creciente |
-| Ritualistic Curse | Maldición ritualística |
-| Romiras Requital | Compensación de Romira |
-| Runeforged Blades | Cuchillas runaforjadas |
-| Runic Extraction | Extracción rúnica |
-| Runic Infusion | Infusión rúnica |
-| Rusted Spikes | Pinchos oxidados |
-| Ruthless | Despiadado |
-| Sacrificial Lamb I | Chivo expiatorio I |
-| Sacrificial Lamb II | Chivo expiatorio II |
-| Sacrificial Offering | Ofrenda sacrificial |
-| Salvo | Salva |
-| Sand and Death | Arena y muerte |
-| Sandstorm | Tormenta de arena |
-| Scouring Flame | Llama devastadora |
-| Searing Flame I | Llama abrasadora I |
-| Searing Flame II | Llama abrasadora II |
-| Searing Flame III | Llama abrasadora III |
-| Second Wind I | Segundo aliento I |
-| Second Wind II | Segundo aliento II |
-| Second Wind III | Segundo aliento III |
-| See Red | Enfurecimiento |
-| Seismic Upheaval | Agitación sísmica |
-| Selfless Remnants | Remanentes altruistas |
-| Seraphs Heart | Corazón del serafín |
-| Seviras Devotion | Devoción de Sevira |
-| Seviras Malice | Malicia de Sevira |
-| Sharpened Blades | Filos lacerantes |
-| Shattering Parry | Parada fragmentadora |
-| Shifting Rapid Casting | Lanzamiento rápido cambiante |
-| Shock | Electrocución |
-| Shock Conduction I | Conducción eléctrica I |
-| Shock Conduction II | Conducción eléctrica II |
-| Shock Siphon | Robo electrocutante |
-| Shocking Leap | Salto electrocutante |
-| Short Fuse I | Mecha corta I |
-| Short Fuse II | Mecha corta II |
-| Silas Hunger | Hambre de Silas |
-| Sins Lament | Lamento de Pecado |
-| Siones Temper | Temperamento de Sione |
-| Skitterbots | Robots escurridizos |
-| Skittering Stone I | Roca escurridiza I |
-| Skittering Stone II | Roca escurridiza II |
-| Slow Potency | Potencia lenta |
-| Solerais Spite | Rencor de Soleral |
-| Soul Drain | Drenaje de alma |
-| Soulbreaker | Rompealmas |
-| Spar | Lucha |
-| Spectral Staggershot | Disparo desestabilizador espectral |
-| Spectral Twinshot | Disparo gemelo espectral |
-| Spectral Volley | Salva espectral |
-| Spell Cascade | Cascada de hechizos |
-| Spell Echo | Eco de hechizo |
-| Splinter Totem I | Tótem de astillas I |
-| Splinter Totem II | Tótem de astillas II |
-| Splintering Ice | Hielo quebradizo |
-| Spreading Frost | Escarcha expansiva |
-| Static Shocks | Descargas electrostáticas |
-| Steadfast I | Inalterable I |
-| Steadfast II | Inalterable II |
-| Stoicism I | Estoicismo I |
-| Stoicism II | Estoicismo II |
-| Stomping Ground | Pisotón |
-| Stormchain | Cadena de tormentas |
-| Stormfire | Fuego eléctrico |
-| Streamlined Rounds | Saetas aerodinámicas |
-| Strong Hearted | Fuerte de corazón |
-| Stun I | Aturdimiento I |
-| Stun II | Aturdimiento II |
-| Stunforged | Forjado con aturdimiento |
-| Styrns Anthem | Himno de Styrn |
-| Styrns Ferocity | Ferocidad de Styrn |
-| Styrns Mountain | Montaña de Styrn |
-| Subjugation | Subyugación |
-| Supercritical | Supercrítico |
-| Surprise Attack | Ataque sorpresa |
-| Swift Affliction I | Aflicción veloz I |
-| Swift Affliction II | Aflicción veloz II |
-| Syzygy | Sizigia |
-| Tacatis Ire | Ira de Tacati |
-| Tangmazus Thurible | Incensario de Tangmazu |
-| Tasalios Rhythm | Ritmo de Tasalio |
-| Tawhoas Tending | Predisposición de Tawhoa |
-| Tear | Rasgadura |
-| Tecrods Revenge | Venganza de Tecrod |
-| Tectonic Ground | Suelo tectónico |
-| Tectonic Slams | Embates tectónicos |
-| Thornskin I | Piel de espinas I |
-| Thornskin II | Piel de espinas II |
-| Thrill of the Kill I | Emoción asesina I |
-| Thrill of the Kill II | Emoción asesina II |
-| Tireless | Incansable |
-| Tremors | Temblores |
-| Tricksters Shard | Esquirla del Embaucador |
-| Tuls Avalanche | Avalancha de Tul |
-| Tuls Stillness | Quietud de Tul |
-| Tumult | Tumulto |
-| Uhtreds Augury | Presagio de Uhtred |
-| Uhtreds Constellation | Constelación de Uhtred |
-| Uhtreds Exodus | Éxodo de Uhtred |
-| Uhtreds Omen | Augurio de Uhtred |
-| Uhtreds Rite | Rito de Uhtred |
-| Unabating | Incesante |
-| Undermine | Socavar |
-| Unerring Power | Poder infalible |
-| Unstable Ground | Suelo inestable |
-| Unsteady Tempo | Tempo inestable |
-| Untouchable | Intocable |
-| Upheaval | Agitación |
-| Upwelling I | Afloramiento I |
-| Upwelling II | Afloramiento II |
-| Urgent Totems I | Tótems urgentes I |
-| Urgent Totems II | Tótems urgentes II |
-| Urgent Totems III | Tótems urgentes III |
-| Uruks Smelting | Fundición de Uruk |
-| Uul-Netols Embrace | Abrazo de Uul-Netol |
-| Vampirism | Vampirismo |
-| Vanguard I | Vanguardia I |
-| Vanguard II | Vanguardia II |
-| Varashtas Blessing | Bendición de Varashta |
-| Verglas | Escarcha |
-| Vilentas Propulsion | Propulsión de Vilenta |
-| Viridis Lead | Guía de Viridi |
-| Vitality I | Vitalidad I |
-| Vitality II | Vitalidad II |
-| Volatile Power | Poder volátil |
-| Volatile Shades | Sombras volátiles |
-| Volatility | Volatilidad |
-| Volcanic Eruption | Erupción volcánica |
-| Volt | Voltio |
-| Voranas Siege | Asedio de Vorana |
-| Vruuns Aftermath | Repercusión de Vrunn |
-| Vruuns Inevitability | Inevitabilidad de Vruun |
-| Warm Blooded | Sangre caliente |
-| Wasting Hex | Maleficio desgastante |
-| Wildfire | Fuego desatado |
-| Wildshards I | Esquirlas salvajes I |
-| Wildshards II | Esquirlas salvajes II |
-| Wind Blades | Filos de viento |
-| Wind Wave | Ráfaga de viento |
-| Window of Opportunity I | Ventana de oportunidad I |
-| Window of Opportunity II | Ventana de oportunidad II |
-| Withering Touch | Toque marchitante |
-| Xibaquas Rending | Desgarro de Xibaqua |
-| Xophs Pyre | Pira de Xoph |
-| Zarokhs Refrain | Inhibición de Zarokh |
-| Zarokhs Revolt | Rebelión de Zarokh |
-| Zenith I | Cénit I |
-| Zenith II | Cénit II |
-| Zerphis Infamy | Infamia de Zerphi |
-
-## Asistencias de linaje (1)
-
-| Inglés | Español |
-|---|---|
-| Study the Chains | Estudiar las cadenas |
+| Rakiata's Flow | Flujo de Rakiata |
+| Ratha's Assault | Ataque de Ratha |
+| Rigwald's Ferocity | Ferocidad de Rigwald |
+| Romira's Requital | Compensación de Romira |
+| Seraph's Heart | Corazón del serafín |
+| Sevira's Devotion | Devoción de Sevira |
+| Sevira's Malice | Malicia de Sevira |
+| Silas' Hunger | Hambre de Silas |
+| Sin's Lament | Lamento de Pecado |
+| Sione's Temper | Temperamento de Sione |
+| Solerai's Spite | Rencor de Soleral |
+| Styrn's Anthem | Himno de Styrn |
+| Styrn's Ferocity | Ferocidad de Styrn |
+| Styrn's Mountain | Montaña de Styrn |
+| Tacati's Ire | Ira de Tacati |
+| Tangmazu's Thurible | Incensario de Tangmazu |
+| Tasalio's Rhythm | Ritmo de Tasalio |
+| Tawhoa's Tending | Predisposición de Tawhoa |
+| Tecrod's Revenge | Venganza de Tecrod |
+| Trickster's Shard | Esquirla del Embaucador |
+| Tul's Avalanche | Avalancha de Tul |
+| Tul's Stillness | Quietud de Tul |
+| Uhtred's Augury | Presagio de Uhtred |
+| Uhtred's Constellation | Constelación de Uhtred |
+| Uhtred's Exodus | Éxodo de Uhtred |
+| Uhtred's Omen | Augurio de Uhtred |
+| Uhtred's Rite | Rito de Uhtred |
+| Uruk's Smelting | Fundición de Uruk |
+| Uul-Netol's Embrace | Abrazo de Uul-Netol |
+| Varashta's Blessing | Bendición de Varashta |
+| Vilenta's Propulsion | Propulsión de Vilenta |
+| Viridi's Lead | Guía de Viridi |
+| Vorana's Siege | Asedio de Vorana |
+| Vruun's Aftermath | Repercusión de Vrunn |
+| Vruun's Inevitability | Inevitabilidad de Vruun |
+| Xibaqua's Rending | Desgarro de Xibaqua |
+| Xoph's Pyre | Pira de Xoph |
+| Zarokh's Refrain | Inhibición de Zarokh |
+| Zarokh's Revolt | Rebelión de Zarokh |
+| Zerphi's Infamy | Infamia de Zerphi |
